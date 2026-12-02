@@ -1,0 +1,5 @@
+[
+  {"event_id": "w9f8e7d6-0001", "patient_id": "P1001", "department": "ER", "triage_level": 3, "arrival_ts": "2026-12-02T07:40:00Z", "seen_ts": "2026-12-02T08:05:00Z"},
+  {"event_id": "w9f8e7d6-0002", "patient_id": "P1002", "department": "ICU", "triage_level": 1, "arrival_ts": "2026-12-02T08:06:00Z", "seen_ts": "2026-12-02T08:11:00Z"},
+  {"event_id": "w9f8e7d6-0003", "patient_id": "P1003", "department": "ER", "triage_level": 4, "arrival_ts": "2026-12-02T08:20:00Z", "seen_ts": "2026-12-02T09:35:00Z"}
+]

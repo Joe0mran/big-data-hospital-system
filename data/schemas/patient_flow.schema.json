@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "patient_flow event (hospital.raw.patient_flow)",
+  "type": "object",
+  "required": ["event_id", "event_type", "patient_id", "department", "bed_id", "event_ts"],
+  "properties": {
+    "event_id":      {"type": "string", "description": "UUID, unique per event; NiFi drops duplicates on this"},
+    "event_type":    {"type": "string", "enum": ["ADMISSION", "DISCHARGE", "TRANSFER"]},
+    "patient_id":    {"type": "string", "description": "anonymous id, no personal data"},
+    "department":    {"type": "string", "enum": ["ER", "ICU", "SURGERY", "CARDIOLOGY", "GENERAL_WARD", "PEDIATRICS"],
+                      "description": "source department for TRANSFER"},
+    "to_department": {"type": ["string", "null"], "description": "only for TRANSFER"},
+    "bed_id":        {"type": "string", "description": "for example ICU-07"},
+    "event_ts":      {"type": "string", "format": "date-time", "description": "ISO-8601, UTC, event time"}
+  }
+}

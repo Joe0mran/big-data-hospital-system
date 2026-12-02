@@ -1,0 +1,7 @@
+pyspark
+confluent-kafka
+pyyaml
+pandas
+matplotlib
+pyodbc
+pytest

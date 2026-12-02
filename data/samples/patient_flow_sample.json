@@ -1,0 +1,6 @@
+[
+  {"event_id": "a1b2c3d4-0001", "event_type": "ADMISSION", "patient_id": "P1001", "department": "ER", "to_department": null, "bed_id": "ER-04", "event_ts": "2026-12-02T08:05:00Z"},
+  {"event_id": "a1b2c3d4-0002", "event_type": "ADMISSION", "patient_id": "P1002", "department": "ICU", "to_department": null, "bed_id": "ICU-07", "event_ts": "2026-12-02T08:11:00Z"},
+  {"event_id": "a1b2c3d4-0003", "event_type": "TRANSFER", "patient_id": "P1001", "department": "ER", "to_department": "SURGERY", "bed_id": "SURGERY-02", "event_ts": "2026-12-02T09:30:00Z"},
+  {"event_id": "a1b2c3d4-0004", "event_type": "DISCHARGE", "patient_id": "P0888", "department": "GENERAL_WARD", "to_department": null, "bed_id": "GENERAL_WARD-15", "event_ts": "2026-12-02T10:02:00Z"}
+]

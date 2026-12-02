@@ -1,0 +1,50 @@
+# Shared settings. Owner: M1. Keep names in sync with docs/data_contract.md.
+kafka:
+  bootstrap_servers: localhost:9092
+  partitions: 3
+  replication_factor: 1
+  topics:
+    raw_patient_flow: hospital.raw.patient_flow
+    raw_wait_times: hospital.raw.wait_times
+    clean_patient_flow: hospital.clean.patient_flow
+    clean_wait_times: hospital.clean.wait_times
+    rejected: hospital.rejected
+
+simulator:
+  mode: live                      # live (real time) or replay (accelerated)
+  replay_seconds_per_sim_hour: 10 # replay: one simulated hour takes 10 real seconds
+  dirty_ratio: 0.05               # share of bad records when --dirty is used
+  seed: 42
+
+spark:
+  master: "local[*]"
+  trigger_seconds: 10
+  shuffle_partitions: 4
+  watermark: "10 minutes"
+  checkpoint_dir: "C:/tmp/checkpoints"   # one sub-folder per streaming query
+  mssql_package: "com.microsoft.sqlserver:mssql-jdbc:12.8.1.jre11"
+  # The Kafka package version must equal the installed PySpark version.
+  # common.py builds it as org.apache.spark:spark-sql-kafka-0-10_2.13:<pyspark version>
+
+thresholds:
+  occupancy_warning_pct: 85
+  occupancy_critical_pct: 95
+  wait_window_minutes: 15
+  wait_slide_minutes: 5
+  # PLACEHOLDERS: agree real limits as a team.
+  wait_limit_minutes:
+    ER: 60
+    ICU: 30
+    SURGERY: 120
+    CARDIOLOGY: 60
+    GENERAL_WARD: 90
+    PEDIATRICS: 45
+
+sqlserver:
+  host: localhost
+  port: 1433
+  database: HospitalDB
+  user: spark_user
+  password_env: HOSPITAL_DB_PASSWORD   # set this environment variable, never commit the password
+  encrypt: "true"
+  trust_server_certificate: "true"     # needed for a local server with a self-signed certificate

@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "wait_times event (hospital.raw.wait_times)",
+  "type": "object",
+  "required": ["event_id", "patient_id", "department", "triage_level", "arrival_ts", "seen_ts"],
+  "properties": {
+    "event_id":     {"type": "string", "description": "UUID, unique per event"},
+    "patient_id":   {"type": "string"},
+    "department":   {"type": "string", "enum": ["ER", "ICU", "SURGERY", "CARDIOLOGY", "GENERAL_WARD", "PEDIATRICS"]},
+    "triage_level": {"type": "integer", "minimum": 1, "maximum": 5, "description": "1 is most urgent"},
+    "arrival_ts":   {"type": "string", "format": "date-time", "description": "when the patient joined the queue"},
+    "seen_ts":      {"type": "string", "format": "date-time", "description": "when treatment or bed assignment started"}
+  }
+}
