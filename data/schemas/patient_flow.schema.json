@@ -2,15 +2,14 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "patient_flow event (hospital.raw.patient_flow)",
   "type": "object",
-  "required": ["event_id", "event_type", "patient_id", "department", "bed_id", "event_ts"],
+  "required": ["event_id", "event_type", "patient_id", "department", "event_ts", "source_row"],
+  "additionalProperties": false,
   "properties": {
-    "event_id":      {"type": "string", "description": "UUID, unique per event; NiFi drops duplicates on this"},
-    "event_type":    {"type": "string", "enum": ["ADMISSION", "DISCHARGE", "TRANSFER"]},
-    "patient_id":    {"type": "string", "description": "anonymous id, no personal data"},
-    "department":    {"type": "string", "enum": ["ER", "ICU", "SURGERY", "CARDIOLOGY", "GENERAL_WARD", "PEDIATRICS"],
-                      "description": "source department for TRANSFER"},
-    "to_department": {"type": ["string", "null"], "description": "only for TRANSFER"},
-    "bed_id":        {"type": "string", "description": "for example ICU-07"},
-    "event_ts":      {"type": "string", "format": "date-time", "description": "ISO-8601, UTC, event time"}
+    "event_id":   {"type": "string", "description": "<patient_id>|<event_type>|<raw timestamp text>; the same CSV row repeated gives the same id"},
+    "event_type": {"type": "string", "enum": ["ADMISSION", "DISCHARGE"], "description": "a Transferred outcome is a normal DISCHARGE"},
+    "patient_id": {"type": "string", "description": "as in the file, may be empty"},
+    "department": {"type": "string", "description": "raw text as in the file, dirt included (' icu ', 'Emergancy', '?', blank)"},
+    "event_ts":   {"type": "string", "description": "raw text as in the file, may be unparseable"},
+    "source_row": {"type": "integer", "description": "row number in the CSV, for tracing"}
   }
 }

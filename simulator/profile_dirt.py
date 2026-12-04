@@ -300,3 +300,24 @@ print("=" * 70)
 print(final.to_string(index=False))
 final.to_csv("docs/dirt_profile.csv", index=False)
 print("\nSaved to docs/dirt_profile.csv (replaced the old version)")
+
+# ================= 11. SAVE department_ref + variants =================
+import csv
+
+ref = (pd.DataFrame(res)[["department", "total_beds", "starting_occupied"]]
+       .sort_values("department"))
+assert len(ref) == 10, "expected 10 departments, got " + str(len(ref))
+ref.to_csv("data/department_ref.csv", index=False)
+print("\nSaved data/department_ref.csv")
+print(ref.to_string(index=False))
+
+raw_counts = df["Department"].value_counts()
+var = pd.DataFrame({"raw_department": raw_counts.index,
+                    "count": raw_counts.values})
+var["department"] = var["raw_department"].str.strip().str.lower().map(MAP)
+var["action"] = var["department"].map(lambda x: "REJECT" if pd.isna(x) else "MAP")
+var["department"] = var["department"].fillna("")
+var = var.sort_values(["action", "department", "raw_department"])
+var[["raw_department", "department", "action", "count"]].to_csv(
+    "docs/department_variants.csv", index=False, quoting=csv.QUOTE_ALL)
+print("\nSaved docs/department_variants.csv:", len(var), "raw spellings")
