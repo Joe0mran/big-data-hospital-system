@@ -243,3 +243,60 @@ for d, x in c.groupby("dep"):
     res.append({"department": d, "total_beds": math.ceil(peak * 1.15),
                 "starting_occupied": start, "peak": peak})
 print(pd.DataFrame(res).to_string(index=False))
+
+# ================= 10. FINAL CORRECTED TABLE =================
+total = len(df)
+rows = []
+def add(n, dirt, col, count, example, action):
+    rows.append({"no": n, "dirt": dirt, "column": col, "count": int(count),
+                 "pct": round(100 * int(count) / total, 2),
+                 "example": example, "m3_action": action})
+
+def num(col):
+    s = df[col].str.strip()
+    return s, pd.to_numeric(s.str.extract(r"(-?\d+\.?\d*)")[0], errors="coerce")
+
+dep = df["Department"]; ds = dep.str.strip(); dl = ds.str.lower()
+unusable = dl.isin(["", "?", "unknown", "null"])
+spaced = (dep != ds) & ~unusable
+alias = dl.isin(["emergancy", "icu-adults", "cardiology dept."])
+adm_txt = df["Admission_Date"].str.strip()
+dis_txt = df["Discharge_Date"].str.strip()
+adm = pd.to_datetime(adm_txt, errors="coerce", format="mixed")
+dis = pd.to_datetime(dis_txt.where(dis_txt != ""), errors="coerce", format="mixed")
+w, wn = num("Wait_Time_Minutes")
+a, an = num("Age"); l, ln = num("Length_of_Stay_Days"); c, cn = num("Treatment_Cost_USD")
+sev_ok = df["Severity_Level"].isin(["Low", "Medium", "High", "Critical"])
+gen_ok = df["Gender"].isin(["Male", "Female"])
+full_dup = df.duplicated()
+id_rep = df.duplicated("Patient_ID") & ~full_dup
+
+add(1, "Exact duplicate rows (extra copies)", "all", full_dup.sum(), "PAT075722", "Drop (not reject)")
+add(2, "Repeated Patient_ID, different data", "Patient_ID", id_rep.sum(), "PAT000027", "Keep (readmission)")
+add(3, "Department extra spaces / lower case", "Department", spaced.sum(), "' icu '", "Trim, lower, look up")
+add(4, "Department misspelling or alias", "Department", alias.sum(), "Emergancy, ICU-Adults, Cardiology Dept.", "Map to code")
+add(5, "Department unusable", "Department", unusable.sum(), "blank, ?, NULL, Unknown", "Reject UNKNOWN_DEPARTMENT")
+add(6, "Admission date unreadable", "Admission_Date", (adm_txt.ne("") & adm.isna()).sum(), "not-a-date, 2025-13-40, 02/30/2025", "Reject BAD_TIMESTAMP")
+add(7, "Date-only (valid) values", "both dates", ((adm_txt.str.len() == 10) & adm.notna()).sum() + ((dis_txt.str.len() == 10) & dis.notna()).sum(), "none", "Nothing to do")
+add(8, "Discharge missing", "Discharge_Date", (dis_txt == "").sum(), "blank", "TEAM DECISION")
+add(9, "Discharge before admission", "Discharge_Date", (dis < adm).sum(), "", "TEAM DECISION")
+add(10, "Wait text mixed in", "Wait_Time_Minutes", (w.ne("") & ~w.str.fullmatch(r"-?\d+(\.\d+)?")).sum(), "184 min", "Strip 'min'")
+add(11, "Wait blank", "Wait_Time_Minutes", (w == "").sum(), "", "Reject BAD_WAIT")
+add(12, "Wait negative", "Wait_Time_Minutes", (wn < 0).sum(), "-20", "Reject BAD_WAIT")
+add(13, "Wait above 1000", "Wait_Time_Minutes", (wn > 1000).sum(), "9999", "Reject BAD_WAIT")
+add(14, "Severity not Low/Medium/High/Critical", "Severity_Level", (~sev_ok).sum(), "low, CRITICAL , Severe, Very High", "Not in contract")
+add(15, "Gender not Male/Female", "Gender", (~gen_ok).sum(), "U, X, N/A, blank", "Not in contract")
+add(16, "Insurance blank", "Insurance_Type", (df["Insurance_Type"].str.strip() == "").sum(), "", "Not in contract")
+add(17, "Age text", "Age", (a.ne("") & ~a.str.fullmatch(r"-?\d+(\.\d+)?")).sum(), "92 years", "Not in contract")
+add(18, "Age negative or above 120", "Age", ((an < 0) | (an > 120)).sum(), "-5, 999", "Not in contract")
+add(19, "Stay negative or above 365", "Length_of_Stay_Days", ((ln < 0) | (ln > 365)).sum(), "-3, 999", "Not in contract")
+add(20, "Cost with $ sign", "Treatment_Cost_USD", c.str.contains(r"\$").sum(), "$302", "Not in contract")
+add(21, "Cost negative", "Treatment_Cost_USD", (cn < 0).sum(), "-500", "Not in contract")
+
+final = pd.DataFrame(rows)
+print("\n" + "=" * 70)
+print("CORRECTED ONE-PAGE TABLE (total rows =", total, ")")
+print("=" * 70)
+print(final.to_string(index=False))
+final.to_csv("docs/dirt_profile.csv", index=False)
+print("\nSaved to docs/dirt_profile.csv (replaced the old version)")
