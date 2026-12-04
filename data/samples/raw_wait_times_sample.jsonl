@@ -1,0 +1,200 @@
+{"event_id": "PAT088072|WAIT|2026-04-26 03:37:13.592955", "patient_id": "PAT088072", "department": "Pediatrics", "seen_ts": "2026-04-26 03:37:13.592955", "wait_minutes_raw": "292", "source_row": 88072}
+{"event_id": "PAT088072|WAIT|2026-04-26 03:37:13.592955", "patient_id": "PAT088072", "department": "Pediatrics", "seen_ts": "2026-04-26 03:37:13.592955", "wait_minutes_raw": "292", "source_row": 101201}
+{"event_id": "PAT048554|WAIT|2026-04-26 10:26:55.796965", "patient_id": "PAT048554", "department": "Emergency", "seen_ts": "2026-04-26 10:26:55.796965", "wait_minutes_raw": "", "source_row": 48554}
+{"event_id": "PAT068840|WAIT|2026-04-26 10:37:48.463674", "patient_id": "PAT068840", "department": "ICU", "seen_ts": "2026-04-26 10:37:48.463674", "wait_minutes_raw": "279", "source_row": 68840}
+{"event_id": "PAT014572|WAIT|2026-04-26 19:59:42.557859", "patient_id": "PAT014572", "department": "ICU", "seen_ts": "2026-04-26 19:59:42.557859", "wait_minutes_raw": "296", "source_row": 14572}
+{"event_id": "PAT024053|WAIT|2026-04-27 04:25:23.640351", "patient_id": "PAT024053", "department": "Gynecology", "seen_ts": "2026-04-27 04:25:23.640351", "wait_minutes_raw": "57", "source_row": 24053}
+{"event_id": "PAT024053|WAIT|2026-04-27 04:25:23.640351", "patient_id": "PAT024053", "department": "Gynecology", "seen_ts": "2026-04-27 04:25:23.640351", "wait_minutes_raw": "57", "source_row": 100280}
+{"event_id": "PAT039521|WAIT|2026-04-27 21:20:23.658612", "patient_id": "PAT039521", "department": "Oncology", "seen_ts": "2026-04-27 21:20:23.658612", "wait_minutes_raw": "178", "source_row": 39521}
+{"event_id": "PAT039521|WAIT|2026-04-27 21:20:23.658612", "patient_id": "PAT039521", "department": "Oncology", "seen_ts": "2026-04-27 21:20:23.658612", "wait_minutes_raw": "178", "source_row": 101423}
+{"event_id": "PAT087715|WAIT|2026-04-27 21:22:31.976811", "patient_id": "PAT087715", "department": "Gynecology", "seen_ts": "2026-04-27 21:22:31.976811", "wait_minutes_raw": "118", "source_row": 87715}
+{"event_id": "PAT019498|WAIT|2026-04-27 22:13:39.518485", "patient_id": "PAT019498", "department": "?", "seen_ts": "2026-04-27 22:13:39.518485", "wait_minutes_raw": "146", "source_row": 19498}
+{"event_id": "PAT072079|WAIT|2026-04-27 22:42:27.953236", "patient_id": "PAT072079", "department": "?", "seen_ts": "2026-04-27 22:42:27.953236", "wait_minutes_raw": "242", "source_row": 72079}
+{"event_id": "PAT034281|WAIT|02/30/2025", "patient_id": "PAT034281", "department": "Emergency", "seen_ts": "02/30/2025", "wait_minutes_raw": "150", "source_row": 34281}
+{"event_id": "PAT034281|WAIT|02/30/2025", "patient_id": "PAT034281", "department": "Emergency", "seen_ts": "02/30/2025", "wait_minutes_raw": "150", "source_row": 101433}
+{"event_id": "PAT015695|WAIT|2026-04-28 16:43:08.491333", "patient_id": "PAT015695", "department": "General Surgery", "seen_ts": "2026-04-28 16:43:08.491333", "wait_minutes_raw": "282", "source_row": 15695}
+{"event_id": "PAT002105|WAIT|2026-04-30 01:27:00.117911", "patient_id": "PAT002105", "department": "Oncology", "seen_ts": "2026-04-30 01:27:00.117911", "wait_minutes_raw": "43", "source_row": 2105}
+{"event_id": "PAT002105|WAIT|2026-04-30 01:27:00.117911", "patient_id": "PAT002105", "department": "Oncology", "seen_ts": "2026-04-30 01:27:00.117911", "wait_minutes_raw": "43", "source_row": 100474}
+{"event_id": "PAT029909|WAIT|2026-05-01 07:12:01.023279", "patient_id": "PAT029909", "department": "Cardiology", "seen_ts": "2026-05-01 07:12:01.023279", "wait_minutes_raw": "62", "source_row": 29909}
+{"event_id": "PAT078806|WAIT|2026-05-02 13:37:35.619487", "patient_id": "PAT078806", "department": " general surgery ", "seen_ts": "2026-05-02 13:37:35.619487", "wait_minutes_raw": "247", "source_row": 78806}
+{"event_id": "PAT086714|WAIT|2026-05-02 14:54:46.348446", "patient_id": "PAT086714", "department": "Cardiology", "seen_ts": "2026-05-02 14:54:46.348446", "wait_minutes_raw": "284", "source_row": 86714}
+{"event_id": "PAT001103|WAIT|2026-05-02 16:30:35.012968", "patient_id": "PAT001103", "department": "Emergancy", "seen_ts": "2026-05-02 16:30:35.012968", "wait_minutes_raw": "37", "source_row": 1103}
+{"event_id": "PAT003167|WAIT|2026-05-04 02:03:00.194889", "patient_id": "PAT003167", "department": "General Surgery", "seen_ts": "2026-05-04 02:03:00.194889", "wait_minutes_raw": "205", "source_row": 3167}
+{"event_id": "PAT003167|WAIT|2026-05-04 02:03:00.194889", "patient_id": "PAT003167", "department": "General Surgery", "seen_ts": "2026-05-04 02:03:00.194889", "wait_minutes_raw": "205", "source_row": 101167}
+{"event_id": "PAT026194|WAIT|2026-05-04 08:47:20.672894", "patient_id": "PAT026194", "department": "", "seen_ts": "2026-05-04 08:47:20.672894", "wait_minutes_raw": "291", "source_row": 26194}
+{"event_id": "PAT001989|WAIT|2026-05-06 02:06:12.961039", "patient_id": "PAT001989", "department": "ICU", "seen_ts": "2026-05-06 02:06:12.961039", "wait_minutes_raw": "166", "source_row": 1989}
+{"event_id": "PAT048343|WAIT|2026-05-06 09:09:12.366146", "patient_id": "PAT048343", "department": "ICU", "seen_ts": "2026-05-06 09:09:12.366146", "wait_minutes_raw": "153", "source_row": 48343}
+{"event_id": "PAT000929|WAIT|2026-05-06 11:07:21.797281", "patient_id": "PAT000929", "department": "Emergency", "seen_ts": "2026-05-06 11:07:21.797281", "wait_minutes_raw": "265", "source_row": 929}
+{"event_id": "PAT000929|WAIT|2026-05-06 11:07:21.797281", "patient_id": "PAT000929", "department": "Emergency", "seen_ts": "2026-05-06 11:07:21.797281", "wait_minutes_raw": "265", "source_row": 100869}
+{"event_id": "PAT087745|WAIT|2026-05-06 12:26:00.352415", "patient_id": "PAT087745", "department": "Orthopedics", "seen_ts": "2026-05-06 12:26:00.352415", "wait_minutes_raw": "88", "source_row": 87745}
+{"event_id": "PAT094217|WAIT|2026-05-07 17:39:06.327157", "patient_id": "PAT094217", "department": "Emergency", "seen_ts": "2026-05-07 17:39:06.327157", "wait_minutes_raw": "233", "source_row": 94217}
+{"event_id": "PAT094217|WAIT|2026-05-07 17:39:06.327157", "patient_id": "PAT094217", "department": "Emergency", "seen_ts": "2026-05-07 17:39:06.327157", "wait_minutes_raw": "233", "source_row": 101474}
+{"event_id": "PAT075831|WAIT|2026-05-07 23:22:46.321007", "patient_id": "PAT075831", "department": "Cardiology", "seen_ts": "2026-05-07 23:22:46.321007", "wait_minutes_raw": "78", "source_row": 75831}
+{"event_id": "PAT075831|WAIT|2026-05-07 23:22:46.321007", "patient_id": "PAT075831", "department": "Cardiology", "seen_ts": "2026-05-07 23:22:46.321007", "wait_minutes_raw": "78", "source_row": 100390}
+{"event_id": "PAT067667|WAIT|2026-05-08 02:38:44.851312", "patient_id": "PAT067667", "department": "Oncology", "seen_ts": "2026-05-08 02:38:44.851312", "wait_minutes_raw": "32", "source_row": 67667}
+{"event_id": "PAT006244|WAIT|2026-05-08 20:46:03.611960", "patient_id": "PAT006244", "department": " orthopedics ", "seen_ts": "2026-05-08 20:46:03.611960", "wait_minutes_raw": "245", "source_row": 6244}
+{"event_id": "PAT095602|WAIT|2026-05-09 03:47:55.835449", "patient_id": "PAT095602", "department": "Cardiology", "seen_ts": "2026-05-09 03:47:55.835449", "wait_minutes_raw": "105", "source_row": 95602}
+{"event_id": "PAT095602|WAIT|2026-05-09 03:47:55.835449", "patient_id": "PAT095602", "department": "Cardiology", "seen_ts": "2026-05-09 03:47:55.835449", "wait_minutes_raw": "105", "source_row": 100139}
+{"event_id": "PAT035915|WAIT|2026-05-09 08:56:03.563770", "patient_id": "PAT035915", "department": " pediatrics ", "seen_ts": "2026-05-09 08:56:03.563770", "wait_minutes_raw": "26", "source_row": 35915}
+{"event_id": "PAT039332|WAIT|2026-05-09 18:51:39.790053", "patient_id": "PAT039332", "department": "Emergency", "seen_ts": "2026-05-09 18:51:39.790053", "wait_minutes_raw": "180", "source_row": 39332}
+{"event_id": "PAT039332|WAIT|2026-05-09 18:51:39.790053", "patient_id": "PAT039332", "department": "Emergency", "seen_ts": "2026-05-09 18:51:39.790053", "wait_minutes_raw": "180", "source_row": 100130}
+{"event_id": "PAT078093|WAIT|2026-05-09 20:56:31.091244", "patient_id": "PAT078093", "department": "ICU", "seen_ts": "2026-05-09 20:56:31.091244", "wait_minutes_raw": "", "source_row": 78093}
+{"event_id": "PAT008687|WAIT|2026-05-09 22:23:13.298315", "patient_id": "PAT008687", "department": "Gynecology", "seen_ts": "2026-05-09 22:23:13.298315", "wait_minutes_raw": "154", "source_row": 8687}
+{"event_id": "PAT068977|WAIT|2026-05-10 05:11:39.834213", "patient_id": "PAT068977", "department": "Orthopedics", "seen_ts": "2026-05-10 05:11:39.834213", "wait_minutes_raw": "222", "source_row": 68977}
+{"event_id": "PAT088791|WAIT|2026-05-10 22:18:35.471740", "patient_id": "PAT088791", "department": "General Surgery", "seen_ts": "2026-05-10 22:18:35.471740", "wait_minutes_raw": "166", "source_row": 88791}
+{"event_id": "PAT088791|WAIT|2026-05-10 22:18:35.471740", "patient_id": "PAT088791", "department": "General Surgery", "seen_ts": "2026-05-10 22:18:35.471740", "wait_minutes_raw": "166", "source_row": 101088}
+{"event_id": "PAT001803|WAIT|2026-05-11 23:20:16.884776", "patient_id": "PAT001803", "department": "?", "seen_ts": "2026-05-11 23:20:16.884776", "wait_minutes_raw": "295", "source_row": 1803}
+{"event_id": "PAT060771|WAIT|2026-05-12 12:14:33.664497", "patient_id": "PAT060771", "department": "Gynecology", "seen_ts": "2026-05-12 12:14:33.664497", "wait_minutes_raw": "105", "source_row": 60771}
+{"event_id": "PAT060771|WAIT|2026-05-12 12:14:33.664497", "patient_id": "PAT060771", "department": "Gynecology", "seen_ts": "2026-05-12 12:14:33.664497", "wait_minutes_raw": "105", "source_row": 100409}
+{"event_id": "PAT003763|WAIT|2026-05-12 12:30:31.399864", "patient_id": "PAT003763", "department": "Gynecology", "seen_ts": "2026-05-12 12:30:31.399864", "wait_minutes_raw": "171", "source_row": 3763}
+{"event_id": "PAT011864|WAIT|2026-05-13 07:42:22.093782", "patient_id": "PAT011864", "department": "Gynecology", "seen_ts": "2026-05-13 07:42:22.093782", "wait_minutes_raw": "190", "source_row": 11864}
+{"event_id": "PAT011864|WAIT|2026-05-13 07:42:22.093782", "patient_id": "PAT011864", "department": "Gynecology", "seen_ts": "2026-05-13 07:42:22.093782", "wait_minutes_raw": "190", "source_row": 100722}
+{"event_id": "PAT035481|WAIT|2026-05-13 10:29:53.942630", "patient_id": "PAT035481", "department": "General Surgery", "seen_ts": "2026-05-13 10:29:53.942630", "wait_minutes_raw": "297", "source_row": 35481}
+{"event_id": "PAT035481|WAIT|2026-05-13 10:29:53.942630", "patient_id": "PAT035481", "department": "General Surgery", "seen_ts": "2026-05-13 10:29:53.942630", "wait_minutes_raw": "297", "source_row": 101160}
+{"event_id": "PAT048542|WAIT|2026-05-13 15:30:09.849544", "patient_id": "PAT048542", "department": "ICU", "seen_ts": "2026-05-13 15:30:09.849544", "wait_minutes_raw": "51", "source_row": 48542}
+{"event_id": "PAT048542|WAIT|2026-05-13 15:30:09.849544", "patient_id": "PAT048542", "department": "ICU", "seen_ts": "2026-05-13 15:30:09.849544", "wait_minutes_raw": "51", "source_row": 101378}
+{"event_id": "PAT064484|WAIT|2026-05-14 12:20:25.425287", "patient_id": "PAT064484", "department": "ICU", "seen_ts": "2026-05-14 12:20:25.425287", "wait_minutes_raw": "242", "source_row": 64484}
+{"event_id": "PAT064484|WAIT|2026-05-14 12:20:25.425287", "patient_id": "PAT064484", "department": "ICU", "seen_ts": "2026-05-14 12:20:25.425287", "wait_minutes_raw": "242", "source_row": 100178}
+{"event_id": "PAT055467|WAIT|2026-05-15 00:38:09.639834", "patient_id": "PAT055467", "department": "Gynecology", "seen_ts": "2026-05-15 00:38:09.639834", "wait_minutes_raw": "175", "source_row": 55467}
+{"event_id": "PAT000993|WAIT|2026-05-15 04:12:56.795894", "patient_id": "PAT000993", "department": "?", "seen_ts": "2026-05-15 04:12:56.795894", "wait_minutes_raw": "140", "source_row": 993}
+{"event_id": "PAT005854|WAIT|2026-05-16 09:10:08.188237", "patient_id": "PAT005854", "department": " icu ", "seen_ts": "2026-05-16 09:10:08.188237", "wait_minutes_raw": "121", "source_row": 5854}
+{"event_id": "PAT043186|WAIT|2026-05-17 06:56:23.409119", "patient_id": "PAT043186", "department": "ICU", "seen_ts": "2026-05-17 06:56:23.409119", "wait_minutes_raw": "153", "source_row": 43186}
+{"event_id": "PAT002061|WAIT|2026-05-17 14:51:42.753568", "patient_id": "PAT002061", "department": "Oncology", "seen_ts": "2026-05-17 14:51:42.753568", "wait_minutes_raw": "", "source_row": 2061}
+{"event_id": "PAT031863|WAIT|2026-05-17 21:09:40.892766", "patient_id": "PAT031863", "department": "General Surgery", "seen_ts": "2026-05-17 21:09:40.892766", "wait_minutes_raw": "185", "source_row": 31863}
+{"event_id": "PAT063216|WAIT|2026-05-18 10:43:45.781758", "patient_id": "PAT063216", "department": "?", "seen_ts": "2026-05-18 10:43:45.781758", "wait_minutes_raw": "209", "source_row": 63216}
+{"event_id": "PAT042292|WAIT|2026-05-18 20:01:44.572129", "patient_id": "PAT042292", "department": "Dermatology", "seen_ts": "2026-05-18 20:01:44.572129", "wait_minutes_raw": "127", "source_row": 42292}
+{"event_id": "PAT063616|WAIT|2026-05-18 22:11:29.654339", "patient_id": "PAT063616", "department": "", "seen_ts": "2026-05-18 22:11:29.654339", "wait_minutes_raw": "257", "source_row": 63616}
+{"event_id": "PAT031299|WAIT|2026-05-19 01:58:44.010203", "patient_id": "PAT031299", "department": "Neurology", "seen_ts": "2026-05-19 01:58:44.010203", "wait_minutes_raw": "268", "source_row": 31299}
+{"event_id": "PAT080553|WAIT|2026-05-19 15:55:13.637709", "patient_id": "PAT080553", "department": "Cardiology", "seen_ts": "2026-05-19 15:55:13.637709", "wait_minutes_raw": "274", "source_row": 80553}
+{"event_id": "PAT041996|WAIT|2026-05-19 17:01:54.860264", "patient_id": "PAT041996", "department": "Dermatology", "seen_ts": "2026-05-19 17:01:54.860264", "wait_minutes_raw": "53", "source_row": 41996}
+{"event_id": "PAT041996|WAIT|2026-05-19 17:01:54.860264", "patient_id": "PAT041996", "department": "Dermatology", "seen_ts": "2026-05-19 17:01:54.860264", "wait_minutes_raw": "53", "source_row": 100169}
+{"event_id": "PAT006107|WAIT|2026-05-19 22:28:38.661925", "patient_id": "PAT006107", "department": " pediatrics ", "seen_ts": "2026-05-19 22:28:38.661925", "wait_minutes_raw": "292", "source_row": 6107}
+{"event_id": "PAT060885|WAIT|2026-05-20 04:36:57.032960", "patient_id": "PAT060885", "department": "Neurology", "seen_ts": "2026-05-20 04:36:57.032960", "wait_minutes_raw": "214", "source_row": 60885}
+{"event_id": "PAT012269|WAIT|2026-05-20 04:55:03.529598", "patient_id": "PAT012269", "department": "Pediatrics", "seen_ts": "2026-05-20 04:55:03.529598", "wait_minutes_raw": "55", "source_row": 12269}
+{"event_id": "PAT042079|WAIT|2026-05-20 07:18:18.914796", "patient_id": "PAT042079", "department": " oncology ", "seen_ts": "2026-05-20 07:18:18.914796", "wait_minutes_raw": "126", "source_row": 42079}
+{"event_id": "PAT005179|WAIT|2026-05-20 11:58:13.430787", "patient_id": "PAT005179", "department": "Dermatology", "seen_ts": "2026-05-20 11:58:13.430787", "wait_minutes_raw": "197", "source_row": 5179}
+{"event_id": "PAT005179|WAIT|2026-05-20 11:58:13.430787", "patient_id": "PAT005179", "department": "Dermatology", "seen_ts": "2026-05-20 11:58:13.430787", "wait_minutes_raw": "197", "source_row": 101476}
+{"event_id": "PAT093629|WAIT|2026-05-20 15:09:55.388688", "patient_id": "PAT093629", "department": "ICU", "seen_ts": "2026-05-20 15:09:55.388688", "wait_minutes_raw": "239", "source_row": 93629}
+{"event_id": "PAT093629|WAIT|2026-05-20 15:09:55.388688", "patient_id": "PAT093629", "department": "ICU", "seen_ts": "2026-05-20 15:09:55.388688", "wait_minutes_raw": "239", "source_row": 101437}
+{"event_id": "PAT082600|WAIT|2026-05-20 22:37:09.066874", "patient_id": "PAT082600", "department": "General Surgery", "seen_ts": "2026-05-20 22:37:09.066874", "wait_minutes_raw": "281", "source_row": 82600}
+{"event_id": "PAT036968|WAIT|2026-05-21 16:10:06.668885", "patient_id": "PAT036968", "department": " general surgery ", "seen_ts": "2026-05-21 16:10:06.668885", "wait_minutes_raw": "99", "source_row": 36968}
+{"event_id": "PAT095855|WAIT|2026-05-22 17:59:43.079515", "patient_id": "PAT095855", "department": "Gynecology", "seen_ts": "2026-05-22 17:59:43.079515", "wait_minutes_raw": "207 min", "source_row": 95855}
+{"event_id": "PAT095093|WAIT|2026-05-22 22:09:01.424779", "patient_id": "PAT095093", "department": " general surgery ", "seen_ts": "2026-05-22 22:09:01.424779", "wait_minutes_raw": "33", "source_row": 95093}
+{"event_id": "PAT064546|WAIT|2026-05-23 01:37:32.362118", "patient_id": "PAT064546", "department": "Oncology", "seen_ts": "2026-05-23 01:37:32.362118", "wait_minutes_raw": "20", "source_row": 64546}
+{"event_id": "PAT072331|WAIT|2026-05-23 15:16:22.781658", "patient_id": "PAT072331", "department": "NULL", "seen_ts": "2026-05-23 15:16:22.781658", "wait_minutes_raw": "176", "source_row": 72331}
+{"event_id": "PAT088934|WAIT|2026-05-24 07:51:43.075061", "patient_id": "PAT088934", "department": "Cardiology", "seen_ts": "2026-05-24 07:51:43.075061", "wait_minutes_raw": "295", "source_row": 31573}
+{"event_id": "PAT040850|WAIT|not-a-date", "patient_id": "PAT040850", "department": "Gynecology", "seen_ts": "not-a-date", "wait_minutes_raw": "214", "source_row": 40850}
+{"event_id": "PAT015843|WAIT|2026-05-24 16:05:37.929208", "patient_id": "PAT015843", "department": "Gynecology", "seen_ts": "2026-05-24 16:05:37.929208", "wait_minutes_raw": "233", "source_row": 15843}
+{"event_id": "PAT015843|WAIT|2026-05-24 16:05:37.929208", "patient_id": "PAT015843", "department": "Gynecology", "seen_ts": "2026-05-24 16:05:37.929208", "wait_minutes_raw": "233", "source_row": 100694}
+{"event_id": "PAT004256|WAIT|2026-05-24 22:58:49.435265", "patient_id": "PAT004256", "department": "Oncology", "seen_ts": "2026-05-24 22:58:49.435265", "wait_minutes_raw": "", "source_row": 4256}
+{"event_id": "PAT008219|WAIT|not-a-date", "patient_id": "PAT008219", "department": "Pediatrics", "seen_ts": "not-a-date", "wait_minutes_raw": "168", "source_row": 8219}
+{"event_id": "PAT041114|WAIT|2026-05-25 00:56:14.801621", "patient_id": "PAT041114", "department": "Neurology", "seen_ts": "2026-05-25 00:56:14.801621", "wait_minutes_raw": "149", "source_row": 41114}
+{"event_id": "PAT018093|WAIT|2026-05-25 07:07:34.789763", "patient_id": "PAT018093", "department": "Cardiology", "seen_ts": "2026-05-25 07:07:34.789763", "wait_minutes_raw": "290", "source_row": 18093}
+{"event_id": "PAT018093|WAIT|2026-05-25 07:07:34.789763", "patient_id": "PAT018093", "department": "Cardiology", "seen_ts": "2026-05-25 07:07:34.789763", "wait_minutes_raw": "290", "source_row": 100986}
+{"event_id": "PAT089021|WAIT|2026-05-25 21:39:01.905272", "patient_id": "PAT089021", "department": "", "seen_ts": "2026-05-25 21:39:01.905272", "wait_minutes_raw": "95", "source_row": 89021}
+{"event_id": "PAT005656|WAIT|2026-05-26 08:44:30.539163", "patient_id": "PAT005656", "department": "Emergency", "seen_ts": "2026-05-26 08:44:30.539163", "wait_minutes_raw": "5", "source_row": 5656}
+{"event_id": "PAT001640|WAIT|2026-05-26 08:56:25.311515", "patient_id": "PAT001640", "department": "Cardiology", "seen_ts": "2026-05-26 08:56:25.311515", "wait_minutes_raw": "152 min", "source_row": 1640}
+{"event_id": "PAT019967|WAIT|2026-05-26 18:11:16.411535", "patient_id": "PAT019967", "department": "Emergency", "seen_ts": "2026-05-26 18:11:16.411535", "wait_minutes_raw": "195", "source_row": 19967}
+{"event_id": "PAT019967|WAIT|2026-05-26 18:11:16.411535", "patient_id": "PAT019967", "department": "Emergency", "seen_ts": "2026-05-26 18:11:16.411535", "wait_minutes_raw": "195", "source_row": 100094}
+{"event_id": "PAT007678|WAIT|2026-05-26 23:15:42.724189", "patient_id": "PAT007678", "department": "Gynecology", "seen_ts": "2026-05-26 23:15:42.724189", "wait_minutes_raw": "176", "source_row": 7678}
+{"event_id": "PAT007678|WAIT|2026-05-26 23:15:42.724189", "patient_id": "PAT007678", "department": "Gynecology", "seen_ts": "2026-05-26 23:15:42.724189", "wait_minutes_raw": "176", "source_row": 100369}
+{"event_id": "PAT095094|WAIT|2026-05-27 01:54:51.381887", "patient_id": "PAT095094", "department": "?", "seen_ts": "2026-05-27 01:54:51.381887", "wait_minutes_raw": "262", "source_row": 95094}
+{"event_id": "PAT054608|WAIT|2026-05-27 05:27:44.584095", "patient_id": "PAT054608", "department": "Oncology", "seen_ts": "2026-05-27 05:27:44.584095", "wait_minutes_raw": "263", "source_row": 54608}
+{"event_id": "PAT082560|WAIT|2026-05-27 06:36:28.351140", "patient_id": "PAT082560", "department": "Neurology", "seen_ts": "2026-05-27 06:36:28.351140", "wait_minutes_raw": "20 min", "source_row": 82560}
+{"event_id": "PAT066507|WAIT|2026-05-27 13:41:29.826357", "patient_id": "PAT066507", "department": "ICU", "seen_ts": "2026-05-27 13:41:29.826357", "wait_minutes_raw": "15", "source_row": 66507}
+{"event_id": "PAT073593|WAIT|2026-05-27 21:02:17.518742", "patient_id": "PAT073593", "department": "Emergency", "seen_ts": "2026-05-27 21:02:17.518742", "wait_minutes_raw": "5", "source_row": 73593}
+{"event_id": "PAT005901|WAIT|2026-05-28 07:25:49.229426", "patient_id": "PAT005901", "department": "ICU", "seen_ts": "2026-05-28 07:25:49.229426", "wait_minutes_raw": "6", "source_row": 5901}
+{"event_id": "PAT020637|WAIT|2026-05-29 08:04:16.223726", "patient_id": "PAT020637", "department": "Oncology", "seen_ts": "2026-05-29 08:04:16.223726", "wait_minutes_raw": "300", "source_row": 20637}
+{"event_id": "PAT014439|WAIT|2026-05-29 09:49:49.787224", "patient_id": "PAT014439", "department": "ICU", "seen_ts": "2026-05-29 09:49:49.787224", "wait_minutes_raw": "36", "source_row": 14439}
+{"event_id": "PAT014439|WAIT|2026-05-29 09:49:49.787224", "patient_id": "PAT014439", "department": "ICU", "seen_ts": "2026-05-29 09:49:49.787224", "wait_minutes_raw": "36", "source_row": 101394}
+{"event_id": "PAT021944|WAIT|2026-05-29 13:54:30.088448", "patient_id": "PAT021944", "department": "Oncology", "seen_ts": "2026-05-29 13:54:30.088448", "wait_minutes_raw": "", "source_row": 21944}
+{"event_id": "PAT086121|WAIT|2026-05-29 14:07:48.392107", "patient_id": "PAT086121", "department": " pediatrics ", "seen_ts": "2026-05-29 14:07:48.392107", "wait_minutes_raw": "53", "source_row": 86121}
+{"event_id": "PAT079010|WAIT|2026-05-29 20:25:44.642226", "patient_id": "PAT079010", "department": "Gynecology", "seen_ts": "2026-05-29 20:25:44.642226", "wait_minutes_raw": "226", "source_row": 79010}
+{"event_id": "PAT020107|WAIT|2026-05-29 20:50:39.021482", "patient_id": "PAT020107", "department": "General Surgery", "seen_ts": "2026-05-29 20:50:39.021482", "wait_minutes_raw": "61", "source_row": 20107}
+{"event_id": "PAT003819|WAIT|2026-05-31 20:21:06.397902", "patient_id": "PAT003819", "department": "Oncology", "seen_ts": "2026-05-31 20:21:06.397902", "wait_minutes_raw": "230", "source_row": 3819}
+{"event_id": "PAT050415|WAIT|2026-05-31 20:46:29.322731", "patient_id": "PAT050415", "department": "Gynecology", "seen_ts": "2026-05-31 20:46:29.322731", "wait_minutes_raw": "217", "source_row": 50415}
+{"event_id": "PAT085538|WAIT|2026-05-31 23:15:22.235865", "patient_id": "PAT085538", "department": "NULL", "seen_ts": "2026-05-31 23:15:22.235865", "wait_minutes_raw": "195", "source_row": 85538}
+{"event_id": "PAT031799|WAIT|2026-06-01 16:34:06.809088", "patient_id": "PAT031799", "department": " orthopedics ", "seen_ts": "2026-06-01 16:34:06.809088", "wait_minutes_raw": "104", "source_row": 31799}
+{"event_id": "PAT043832|WAIT|2026-06-01 18:51:41.146013", "patient_id": "PAT043832", "department": "Dermatology", "seen_ts": "2026-06-01 18:51:41.146013", "wait_minutes_raw": "48", "source_row": 43832}
+{"event_id": "PAT042490|WAIT|2026-06-02 14:26:28.551281", "patient_id": "PAT042490", "department": " pediatrics ", "seen_ts": "2026-06-02 14:26:28.551281", "wait_minutes_raw": "257", "source_row": 42490}
+{"event_id": "PAT003787|WAIT|2026-06-02 18:22:40.946566", "patient_id": "PAT003787", "department": "Pediatrics", "seen_ts": "2026-06-02 18:22:40.946566", "wait_minutes_raw": "141", "source_row": 3787}
+{"event_id": "PAT074437|WAIT|2026-06-03 03:52:43.613639", "patient_id": "PAT074437", "department": "Orthopedics", "seen_ts": "2026-06-03 03:52:43.613639", "wait_minutes_raw": "120", "source_row": 74437}
+{"event_id": "PAT024934|WAIT|2026-06-03 07:49:40.910557", "patient_id": "PAT024934", "department": "Emergency", "seen_ts": "2026-06-03 07:49:40.910557", "wait_minutes_raw": "12", "source_row": 24934}
+{"event_id": "PAT024934|WAIT|2026-06-03 07:49:40.910557", "patient_id": "PAT024934", "department": "Emergency", "seen_ts": "2026-06-03 07:49:40.910557", "wait_minutes_raw": "12", "source_row": 101010}
+{"event_id": "PAT010409|WAIT|2026-06-03 13:00:48.592660", "patient_id": "PAT010409", "department": "Gynecology", "seen_ts": "2026-06-03 13:00:48.592660", "wait_minutes_raw": "133", "source_row": 10409}
+{"event_id": "PAT010409|WAIT|2026-06-03 13:00:48.592660", "patient_id": "PAT010409", "department": "Gynecology", "seen_ts": "2026-06-03 13:00:48.592660", "wait_minutes_raw": "133", "source_row": 101019}
+{"event_id": "PAT022507|WAIT|2026-06-03 17:59:36.750306", "patient_id": "PAT022507", "department": "Oncology", "seen_ts": "2026-06-03 17:59:36.750306", "wait_minutes_raw": "278", "source_row": 22507}
+{"event_id": "PAT022507|WAIT|2026-06-03 17:59:36.750306", "patient_id": "PAT022507", "department": "Oncology", "seen_ts": "2026-06-03 17:59:36.750306", "wait_minutes_raw": "278", "source_row": 100779}
+{"event_id": "PAT068337|WAIT|2026-06-03 23:32:36.539786", "patient_id": "PAT068337", "department": "Emergancy", "seen_ts": "2026-06-03 23:32:36.539786", "wait_minutes_raw": "125", "source_row": 68337}
+{"event_id": "PAT085009|WAIT|2026-06-04 18:34:41.521669", "patient_id": "PAT085009", "department": "Oncology", "seen_ts": "2026-06-04 18:34:41.521669", "wait_minutes_raw": "", "source_row": 85009}
+{"event_id": "PAT015057|WAIT|2026-06-05 02:32:59.574635", "patient_id": "PAT015057", "department": "Orthopedics", "seen_ts": "2026-06-05 02:32:59.574635", "wait_minutes_raw": "266", "source_row": 15057}
+{"event_id": "PAT009163|WAIT|2026-06-05 17:14:14.109500", "patient_id": "PAT009163", "department": "Gynecology", "seen_ts": "2026-06-05 17:14:14.109500", "wait_minutes_raw": "49", "source_row": 9163}
+{"event_id": "PAT009163|WAIT|2026-06-05 17:14:14.109500", "patient_id": "PAT009163", "department": "Gynecology", "seen_ts": "2026-06-05 17:14:14.109500", "wait_minutes_raw": "49", "source_row": 100248}
+{"event_id": "PAT069463|WAIT|2026-06-05 22:36:59.857272", "patient_id": "PAT069463", "department": "Gynecology", "seen_ts": "2026-06-05 22:36:59.857272", "wait_minutes_raw": "89", "source_row": 69463}
+{"event_id": "PAT092210|WAIT|2026-06-06 02:58:56.958074", "patient_id": "PAT092210", "department": " dermatology ", "seen_ts": "2026-06-06 02:58:56.958074", "wait_minutes_raw": "98", "source_row": 92210}
+{"event_id": "PAT004423|WAIT|2026-06-06 02:59:08.996178", "patient_id": "PAT004423", "department": "ICU-Adults", "seen_ts": "2026-06-06 02:59:08.996178", "wait_minutes_raw": "118", "source_row": 4423}
+{"event_id": "PAT032201|WAIT|2026-06-06 05:25:40.070662", "patient_id": "PAT032201", "department": "Emergency", "seen_ts": "2026-06-06 05:25:40.070662", "wait_minutes_raw": "231", "source_row": 32201}
+{"event_id": "PAT032201|WAIT|2026-06-06 05:25:40.070662", "patient_id": "PAT032201", "department": "Emergency", "seen_ts": "2026-06-06 05:25:40.070662", "wait_minutes_raw": "231", "source_row": 100813}
+{"event_id": "PAT072683|WAIT|2026-06-06 05:41:49.309596", "patient_id": "PAT072683", "department": "Oncology", "seen_ts": "2026-06-06 05:41:49.309596", "wait_minutes_raw": "223", "source_row": 72683}
+{"event_id": "PAT031403|WAIT|2026-06-07 01:58:55.552826", "patient_id": "PAT031403", "department": "Cardiology", "seen_ts": "2026-06-07 01:58:55.552826", "wait_minutes_raw": "253", "source_row": 31403}
+{"event_id": "PAT031403|WAIT|2026-06-07 01:58:55.552826", "patient_id": "PAT031403", "department": "Cardiology", "seen_ts": "2026-06-07 01:58:55.552826", "wait_minutes_raw": "253", "source_row": 101413}
+{"event_id": "PAT056580|WAIT|2026-06-08 08:06:09.065426", "patient_id": "PAT056580", "department": "Orthopedics", "seen_ts": "2026-06-08 08:06:09.065426", "wait_minutes_raw": "92", "source_row": 56580}
+{"event_id": "PAT056580|WAIT|2026-06-08 08:06:09.065426", "patient_id": "PAT056580", "department": "Orthopedics", "seen_ts": "2026-06-08 08:06:09.065426", "wait_minutes_raw": "92", "source_row": 100377}
+{"event_id": "PAT043855|WAIT|2026-06-08 12:37:38.863374", "patient_id": "PAT043855", "department": "", "seen_ts": "2026-06-08 12:37:38.863374", "wait_minutes_raw": "51", "source_row": 43855}
+{"event_id": "PAT011025|WAIT|2026-06-08 15:57:10.081598", "patient_id": "PAT011025", "department": "Neurology", "seen_ts": "2026-06-08 15:57:10.081598", "wait_minutes_raw": "38", "source_row": 11025}
+{"event_id": "PAT029413|WAIT|2026-06-09 01:17:00.196676", "patient_id": "PAT029413", "department": "Emergency", "seen_ts": "2026-06-09 01:17:00.196676", "wait_minutes_raw": "227 min", "source_row": 29413}
+{"event_id": "PAT086605|WAIT|2026-06-10 03:19:31.023071", "patient_id": "PAT086605", "department": "Oncology", "seen_ts": "2026-06-10 03:19:31.023071", "wait_minutes_raw": "-20", "source_row": 86605}
+{"event_id": "PAT077052|WAIT|2026-06-10 03:27:52.193657", "patient_id": "PAT077052", "department": "Neurology", "seen_ts": "2026-06-10 03:27:52.193657", "wait_minutes_raw": "291", "source_row": 77052}
+{"event_id": "PAT077432|WAIT|2026-06-10 08:14:45.678001", "patient_id": "PAT077432", "department": "Cardiology", "seen_ts": "2026-06-10 08:14:45.678001", "wait_minutes_raw": "162", "source_row": 77432}
+{"event_id": "PAT077432|WAIT|2026-06-10 08:14:45.678001", "patient_id": "PAT077432", "department": "Cardiology", "seen_ts": "2026-06-10 08:14:45.678001", "wait_minutes_raw": "162", "source_row": 100530}
+{"event_id": "PAT030131|WAIT|2026-06-10 10:18:37.330531", "patient_id": "PAT030131", "department": "Neurology", "seen_ts": "2026-06-10 10:18:37.330531", "wait_minutes_raw": "152", "source_row": 30131}
+{"event_id": "PAT084892|WAIT|2026-06-10 18:26:58.666504", "patient_id": "PAT084892", "department": "Emergency", "seen_ts": "2026-06-10 18:26:58.666504", "wait_minutes_raw": "108", "source_row": 84892}
+{"event_id": "PAT021140|WAIT|2026-06-11 15:08:15.747518", "patient_id": "PAT021140", "department": "Oncology", "seen_ts": "2026-06-11 15:08:15.747518", "wait_minutes_raw": "", "source_row": 21140}
+{"event_id": "PAT071467|WAIT|2026-06-12 21:39:09.387397", "patient_id": "PAT071467", "department": "Emergency", "seen_ts": "2026-06-12 21:39:09.387397", "wait_minutes_raw": "195", "source_row": 71467}
+{"event_id": "PAT060570|WAIT|2026-06-13 08:04:03.222684", "patient_id": "PAT060570", "department": "Emergency", "seen_ts": "2026-06-13 08:04:03.222684", "wait_minutes_raw": "232", "source_row": 60570}
+{"event_id": "PAT092249|WAIT|2026-06-13 10:13:29.264898", "patient_id": "PAT092249", "department": "Emergency", "seen_ts": "2026-06-13 10:13:29.264898", "wait_minutes_raw": "102 min", "source_row": 92249}
+{"event_id": "PAT028386|WAIT|not-a-date", "patient_id": "PAT028386", "department": "Gynecology", "seen_ts": "not-a-date", "wait_minutes_raw": "40", "source_row": 28386}
+{"event_id": "PAT041389|WAIT|2026-06-13 17:22:30.176407", "patient_id": "PAT041389", "department": "Cardiology", "seen_ts": "2026-06-13 17:22:30.176407", "wait_minutes_raw": "82", "source_row": 41389}
+{"event_id": "PAT017610|WAIT|2026-06-13 23:05:24.603257", "patient_id": "PAT017610", "department": "NULL", "seen_ts": "2026-06-13 23:05:24.603257", "wait_minutes_raw": "286", "source_row": 17610}
+{"event_id": "PAT081652|WAIT|2026-06-14 19:27:03.841708", "patient_id": "PAT081652", "department": " dermatology ", "seen_ts": "2026-06-14 19:27:03.841708", "wait_minutes_raw": "109", "source_row": 81652}
+{"event_id": "PAT013451|WAIT|2026-06-15 05:40:00.057574", "patient_id": "PAT013451", "department": "", "seen_ts": "2026-06-15 05:40:00.057574", "wait_minutes_raw": "125", "source_row": 13451}
+{"event_id": "PAT009495|WAIT|2026-06-15 21:07:29.471462", "patient_id": "PAT009495", "department": "Pediatrics", "seen_ts": "2026-06-15 21:07:29.471462", "wait_minutes_raw": "257", "source_row": 9495}
+{"event_id": "PAT009495|WAIT|2026-06-15 21:07:29.471462", "patient_id": "PAT009495", "department": "Pediatrics", "seen_ts": "2026-06-15 21:07:29.471462", "wait_minutes_raw": "257", "source_row": 100939}
+{"event_id": "PAT088810|WAIT|2026-06-16 04:49:32.643863", "patient_id": "PAT088810", "department": "Neurology", "seen_ts": "2026-06-16 04:49:32.643863", "wait_minutes_raw": "127", "source_row": 88810}
+{"event_id": "PAT084914|WAIT|2026-06-16 14:41:27.157456", "patient_id": "PAT084914", "department": "Gynecology", "seen_ts": "2026-06-16 14:41:27.157456", "wait_minutes_raw": "194", "source_row": 84914}
+{"event_id": "PAT084914|WAIT|2026-06-16 14:41:27.157456", "patient_id": "PAT084914", "department": "Gynecology", "seen_ts": "2026-06-16 14:41:27.157456", "wait_minutes_raw": "194", "source_row": 101037}
+{"event_id": "PAT094652|WAIT|2026-06-17 04:54:28.122418", "patient_id": "PAT094652", "department": " orthopedics ", "seen_ts": "2026-06-17 04:54:28.122418", "wait_minutes_raw": "206", "source_row": 94652}
+{"event_id": "PAT058765|WAIT|2026-06-17 08:47:46.554801", "patient_id": "PAT058765", "department": "Cardiology", "seen_ts": "2026-06-17 08:47:46.554801", "wait_minutes_raw": "240", "source_row": 58765}
+{"event_id": "PAT087739|WAIT|2026-06-17 11:01:02.612937", "patient_id": "PAT087739", "department": "Orthopedics", "seen_ts": "2026-06-17 11:01:02.612937", "wait_minutes_raw": "116", "source_row": 87739}
+{"event_id": "PAT087739|WAIT|2026-06-17 11:01:02.612937", "patient_id": "PAT087739", "department": "Orthopedics", "seen_ts": "2026-06-17 11:01:02.612937", "wait_minutes_raw": "116", "source_row": 101279}
+{"event_id": "PAT035719|WAIT|2026-06-17 11:49:01.248568", "patient_id": "PAT035719", "department": "Pediatrics", "seen_ts": "2026-06-17 11:49:01.248568", "wait_minutes_raw": "173", "source_row": 35719}
+{"event_id": "PAT035719|WAIT|2026-06-17 11:49:01.248568", "patient_id": "PAT035719", "department": "Pediatrics", "seen_ts": "2026-06-17 11:49:01.248568", "wait_minutes_raw": "173", "source_row": 100053}
+{"event_id": "PAT027339|WAIT|not-a-date", "patient_id": "PAT027339", "department": "Emergency", "seen_ts": "not-a-date", "wait_minutes_raw": "194", "source_row": 27339}
+{"event_id": "PAT040200|WAIT|2026-06-17 19:04:39.508866", "patient_id": "PAT040200", "department": "General Surgery", "seen_ts": "2026-06-17 19:04:39.508866", "wait_minutes_raw": "145", "source_row": 40200}
+{"event_id": "PAT040200|WAIT|2026-06-17 19:04:39.508866", "patient_id": "PAT040200", "department": "General Surgery", "seen_ts": "2026-06-17 19:04:39.508866", "wait_minutes_raw": "145", "source_row": 100644}
+{"event_id": "PAT019115|WAIT|2026-06-17 21:43:39.319459", "patient_id": "PAT019115", "department": "Pediatrics", "seen_ts": "2026-06-17 21:43:39.319459", "wait_minutes_raw": "240", "source_row": 19115}
+{"event_id": "PAT003114|WAIT|2026-06-17 23:04:08.428320", "patient_id": "PAT003114", "department": "Oncology", "seen_ts": "2026-06-17 23:04:08.428320", "wait_minutes_raw": "218", "source_row": 3114}
+{"event_id": "PAT080464|WAIT|2026-06-18 12:54:12.868906", "patient_id": "PAT080464", "department": " oncology ", "seen_ts": "2026-06-18 12:54:12.868906", "wait_minutes_raw": "125", "source_row": 80464}
+{"event_id": "PAT079269|WAIT|2026-06-18 13:27:03.772982", "patient_id": "PAT079269", "department": "Dermatology", "seen_ts": "2026-06-18 13:27:03.772982", "wait_minutes_raw": "171", "source_row": 79269}
+{"event_id": "PAT063545|WAIT|2026-06-18 16:32:42.843782", "patient_id": "PAT063545", "department": "General Surgery", "seen_ts": "2026-06-18 16:32:42.843782", "wait_minutes_raw": "291", "source_row": 63545}
+{"event_id": "PAT062393|WAIT|2026-06-19 02:54:56.464330", "patient_id": "PAT062393", "department": "Emergency", "seen_ts": "2026-06-19 02:54:56.464330", "wait_minutes_raw": "243", "source_row": 62393}
+{"event_id": "PAT062393|WAIT|2026-06-19 02:54:56.464330", "patient_id": "PAT062393", "department": "Emergency", "seen_ts": "2026-06-19 02:54:56.464330", "wait_minutes_raw": "243", "source_row": 101222}
+{"event_id": "PAT011560|WAIT|2026-06-19 06:43:17.478104", "patient_id": "PAT011560", "department": " orthopedics ", "seen_ts": "2026-06-19 06:43:17.478104", "wait_minutes_raw": "102", "source_row": 11560}
+{"event_id": "PAT089777|WAIT|2026-06-19 10:31:20.984261", "patient_id": "PAT089777", "department": "Emergency", "seen_ts": "2026-06-19 10:31:20.984261", "wait_minutes_raw": "22", "source_row": 89777}
+{"event_id": "PAT089777|WAIT|2026-06-19 10:31:20.984261", "patient_id": "PAT089777", "department": "Emergency", "seen_ts": "2026-06-19 10:31:20.984261", "wait_minutes_raw": "22", "source_row": 101247}
+{"event_id": "PAT015392|WAIT|2026-06-20 15:15:09.008788", "patient_id": "PAT015392", "department": "Neurology", "seen_ts": "2026-06-20 15:15:09.008788", "wait_minutes_raw": "30", "source_row": 15392}
+{"event_id": "PAT000741|WAIT|2026-06-21 09:48:36.470864", "patient_id": "PAT000741", "department": "Neurology", "seen_ts": "2026-06-21 09:48:36.470864", "wait_minutes_raw": "9999", "source_row": 741}
+{"event_id": "PAT083973|WAIT|2026-06-21 12:23:44.780092", "patient_id": "PAT083973", "department": "Neurology", "seen_ts": "2026-06-21 12:23:44.780092", "wait_minutes_raw": "", "source_row": 83973}
+{"event_id": "PAT033377|WAIT|2026-06-22 02:01:24.258454", "patient_id": "PAT033377", "department": "Dermatology", "seen_ts": "2026-06-22 02:01:24.258454", "wait_minutes_raw": "68", "source_row": 33377}
+{"event_id": "PAT027725|WAIT|2026-06-22 12:11:58.916506", "patient_id": "PAT027725", "department": "Orthopedics", "seen_ts": "2026-06-22 12:11:58.916506", "wait_minutes_raw": "5", "source_row": 27725}
+{"event_id": "PAT027725|WAIT|2026-06-22 12:11:58.916506", "patient_id": "PAT027725", "department": "Orthopedics", "seen_ts": "2026-06-22 12:11:58.916506", "wait_minutes_raw": "5", "source_row": 100985}
+{"event_id": "PAT063343|WAIT|2026-06-22 17:13:04.660706", "patient_id": "PAT063343", "department": "Neurology", "seen_ts": "2026-06-22 17:13:04.660706", "wait_minutes_raw": "133", "source_row": 63343}
+{"event_id": "PAT063343|WAIT|2026-06-22 17:13:04.660706", "patient_id": "PAT063343", "department": "Neurology", "seen_ts": "2026-06-22 17:13:04.660706", "wait_minutes_raw": "133", "source_row": 100324}
+{"event_id": "PAT005711|WAIT|2026-06-22 18:21:45.409246", "patient_id": "PAT005711", "department": "Pediatrics", "seen_ts": "2026-06-22 18:21:45.409246", "wait_minutes_raw": "80", "source_row": 5711}
+{"event_id": "PAT043032|WAIT|2026-06-23 19:26:25.162595", "patient_id": "PAT043032", "department": "Cardiology", "seen_ts": "2026-06-23 19:26:25.162595", "wait_minutes_raw": "196", "source_row": 43032}
+{"event_id": "PAT053071|WAIT|2026-06-24 11:12:40.644637", "patient_id": "PAT053071", "department": "Emergency", "seen_ts": "2026-06-24 11:12:40.644637", "wait_minutes_raw": "110", "source_row": 53071}
+{"event_id": "PAT053071|WAIT|2026-06-24 11:12:40.644637", "patient_id": "PAT053071", "department": "Emergency", "seen_ts": "2026-06-24 11:12:40.644637", "wait_minutes_raw": "110", "source_row": 100536}
+{"event_id": "PAT058249|WAIT|2026-06-24 21:03:40.402823", "patient_id": "PAT058249", "department": "Neurology", "seen_ts": "2026-06-24 21:03:40.402823", "wait_minutes_raw": "178 min", "source_row": 58249}
+{"event_id": "PAT078496|WAIT|2026-06-24 21:16:54.799240", "patient_id": "PAT078496", "department": "Dermatology", "seen_ts": "2026-06-24 21:16:54.799240", "wait_minutes_raw": "190", "source_row": 78496}
+{"event_id": "PAT026818|WAIT|2026-06-25 01:23:57.876603", "patient_id": "PAT026818", "department": "Neurology", "seen_ts": "2026-06-25 01:23:57.876603", "wait_minutes_raw": "269", "source_row": 26818}
+{"event_id": "PAT040863|WAIT|2026-06-25 04:53:49.346008", "patient_id": "PAT040863", "department": "Oncology", "seen_ts": "2026-06-25 04:53:49.346008", "wait_minutes_raw": "74", "source_row": 40863}

@@ -1,42 +1,89 @@
-# Data contract (frozen after Day 1)
+# Data contract v1.0 (frozen after all six members acknowledge)
 
-Changes need the agreement of the whole team. Machine-readable schemas: `data/schemas/`.
+Source of truth: the team contract. Any change needs a pull request approved by all six.
+Machine-readable schemas: `data/schemas/`.
+
+## Naming
+- JSON fields, SQL columns, Python names: lower `snake_case`.
+- Departments: the 10 canonical codes below, UPPER_SNAKE.
+- Event types: UPPER (`ADMISSION`, `DISCHARGE`; the "Transferred" outcome is a normal `DISCHARGE`).
+- Clean timestamps: UTC ISO-8601, seconds precision, string, e.g. `2026-05-02T06:06:47Z`.
 
 ## Kafka topics
 
 | Topic | Written by | Read by | Key | Partitions |
 |---|---|---|---|---|
-| hospital.raw.patient_flow | producer (M1) | NiFi | department | 3 |
-| hospital.raw.wait_times | producer (M1) | NiFi | department | 3 |
-| hospital.clean.patient_flow | NiFi | Spark jobs A and B | department | 3 |
-| hospital.clean.wait_times | NiFi | Spark job B | department | 3 |
-| hospital.rejected | NiFi | read_rejected.py | none | 3 |
+| hospital.raw.patient_flow | M1 producer | M3 NiFi | patient_id (raw) | 3 |
+| hospital.raw.wait_times | M1 producer | M3 NiFi | patient_id (raw) | 3 |
+| hospital.clean.patient_flow | M3 NiFi | Spark job A, job B | department | 3 |
+| hospital.clean.wait_times | M3 NiFi | Spark job B | department | 3 |
+| hospital.rejected | M3 NiFi | M1 reader | none | 3 |
 
-## patient_flow event
-`event_id`, `event_type` (ADMISSION, DISCHARGE, TRANSFER), `patient_id`, `department`, `to_department` (TRANSFER only),
-`bed_id`, `event_ts` (ISO-8601 UTC).
+One JSON object per message, UTF-8, no arrays, no nesting. Raw topics keep the file values exactly as they are (dirt included); only NiFi cleans.
 
-## wait_times event
-`event_id`, `patient_id`, `department`, `triage_level` (1-5), `arrival_ts`, `seen_ts` (ISO-8601 UTC).
+## Raw patient_flow (all values strings)
+`event_id` = `<patient_id>|<event_type>|<raw timestamp text>`, `event_type` (ADMISSION | DISCHARGE),
+`patient_id` (may be empty), `department` (as in file), `event_ts` (as in file), `source_row` (integer).
 
-## Added by NiFi (clean topics)
-`wait_times`: `wait_minutes` = seen_ts minus arrival_ts. `patient_flow`: `total_beds`. Both: `processed_ts`.
-Department names are trimmed and upper-case; timestamps are UTC ISO-8601.
+## Raw wait_times (all values strings)
+`event_id` = `<patient_id>|WAIT|<raw admission text>`, `patient_id`, `department`,
+`seen_ts` (admission time as in file), `wait_minutes_raw` ("184", "184 min", "-20", empty), `source_row` (integer).
 
-## Departments
-ER, ICU, SURGERY, CARDIOLOGY, GENERAL_WARD, PEDIATRICS (numbers in `data/department_ref.csv` are placeholders).
+## Clean patient_flow
+`event_id`, `event_type`, `patient_id` (non-empty), `department` (canonical),
+`event_ts` (UTC ISO-8601), `total_beds` (integer), `processed_ts`.
+
+## Clean wait_times
+`event_id`, `patient_id`, `department`, `arrival_ts` (= seen_ts minus wait_minutes), `seen_ts`,
+`wait_minutes` (integer 0..1000), `processed_ts`.
+
+## Rejected
+Original raw record plus `reject_reason` (MISSING_FIELD | INVALID_EVENT_TYPE | BAD_TIMESTAMP |
+UNKNOWN_DEPARTMENT | BAD_WAIT), `reject_stream` (patient_flow | wait_times), `rejected_ts`.
+Duplicates are dropped, not rejected.
+
+## Departments (single source of truth)
+Numbers computed by `simulator/profile_dirt.py` (section 9) into `data/department_ref.csv`.
+Every raw spelling and its code: `docs/department_variants.csv` (NiFi lookup source).
+"?", "NULL", "Unknown" and blank map to nothing and are rejected as UNKNOWN_DEPARTMENT.
+
+| Code | total_beds | starting_occupied |
+|---|---|---|
+| EMERGENCY | 101 | 60 |
+| ICU | 111 | 80 |
+| CARDIOLOGY | 115 | 76 |
+| NEUROLOGY | 103 | 75 |
+| ONCOLOGY | 102 | 63 |
+| ORTHOPEDICS | 102 | 74 |
+| GENERAL_SURGERY | 112 | 74 |
+| GYNECOLOGY | 106 | 83 |
+| PEDIATRICS | 90 | 65 |
+| DERMATOLOGY | 111 | 74 |
+
+Replay slice: 2026-04-26 to 2026-06-25 (last 60 days of the file, confirmed).
+total_beds = peak patients present at once in the slice + 15%, rounded up.
+starting_occupied = admitted before the slice start and not yet discharged at it.
 
 ## SQL Server tables (database HospitalDB)
 
-| Table | Key | Written by |
-|---|---|---|
-| department_ref | department | seed script |
-| bed_occupancy_current | department | job A |
-| wait_stats | window_start, department | job B |
-| flow_by_hour | day_of_week, hour_of_day, department | job B |
-| alerts | alert_ts, department, alert_type (unique) | job A and job B |
+| Table | Key |
+|---|---|
+| department_ref | department |
+| bed_occupancy_current | department |
+| wait_stats | window_start, department |
+| flow_by_hour | day_of_week, hour_of_day, department |
+| alerts | alert_ts, department, alert_type (unique) |
+
+Spark column names equal SQL column names. Writes are upserts (staging table + MERGE).
 
 ## Rules
-- Occupancy: ADMISSION +1, DISCHARGE -1, TRANSFER -1 source and +1 destination; clamped to 0..total_beds.
-- Status: OK under 85%, WARNING 85% to 94%, CRITICAL 95% and above (config.yaml).
-- Time: everything is UTC. `day_of_week` follows Spark `dayofweek` (1 = Sunday).
+- Occupancy = starting_occupied + admissions - discharges, clamped to 0..total_beds (every clamp counted).
+- available = total_beds - occupied; occupancy_pct = occupied / total_beds * 100, 2 decimals.
+- Status: OK below 85, WARNING 85 to under 95, CRITICAL 95 and above. Alert only on moving into WARNING or CRITICAL.
+- Wait stats: window 1 day, slide 6 hours, watermark 1 hour, per department. Long-wait limit 180 min.
+- day_of_week follows Spark dayofweek (1 = Sunday); hour_of_day 0..23 UTC.
+
+## Open items
+- Missing discharge (509 rows) and discharge before admission (405 rows): proposed rule = rebuild
+  discharge as admission + Length_of_Stay_Days when stay is 0..365, otherwise drop the row. Needs team approval.
+- Capacity margin: with +15% the peak occupancy is about 87%, so CRITICAL (95%) cannot happen. Proposed: change to +5%.

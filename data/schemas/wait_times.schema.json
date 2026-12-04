@@ -2,13 +2,14 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "wait_times event (hospital.raw.wait_times)",
   "type": "object",
-  "required": ["event_id", "patient_id", "department", "triage_level", "arrival_ts", "seen_ts"],
+  "required": ["event_id", "patient_id", "department", "seen_ts", "wait_minutes_raw", "source_row"],
+  "additionalProperties": false,
   "properties": {
-    "event_id":     {"type": "string", "description": "UUID, unique per event"},
-    "patient_id":   {"type": "string"},
-    "department":   {"type": "string", "enum": ["ER", "ICU", "SURGERY", "CARDIOLOGY", "GENERAL_WARD", "PEDIATRICS"]},
-    "triage_level": {"type": "integer", "minimum": 1, "maximum": 5, "description": "1 is most urgent"},
-    "arrival_ts":   {"type": "string", "format": "date-time", "description": "when the patient joined the queue"},
-    "seen_ts":      {"type": "string", "format": "date-time", "description": "when treatment or bed assignment started"}
+    "event_id":         {"type": "string", "description": "<patient_id>|WAIT|<raw admission text>"},
+    "patient_id":       {"type": "string", "description": "as in the file, may be empty"},
+    "department":       {"type": "string", "description": "raw text as in the file, dirt included"},
+    "seen_ts":          {"type": "string", "description": "admission time as in the file (the moment the patient was seen), may be unparseable"},
+    "wait_minutes_raw": {"type": "string", "description": "the file's wait value: '184', '184 min', '-20', or empty"},
+    "source_row":       {"type": "integer", "description": "row number in the CSV, for tracing"}
   }
 }
