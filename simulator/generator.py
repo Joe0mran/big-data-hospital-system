@@ -1,4 +1,4 @@
-"""
+r"""
 Patient-flow events and the replay (M2).
 Each CSV row becomes: an ADMISSION, a DISCHARGE (a 'Transferred' outcome is just a
 discharge) and a WAIT event (built in wait_generator.py). Raw values are kept
