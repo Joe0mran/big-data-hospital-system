@@ -20,7 +20,7 @@ spark:
   master: "local[*]"
   trigger_seconds: 10
   shuffle_partitions: 4
-  watermark: "10 minutes"
+  watermark: "1 hour"
   checkpoint_dir: "C:/tmp/checkpoints"   # one sub-folder per streaming query
   mssql_package: "com.microsoft.sqlserver:mssql-jdbc:12.8.1.jre11"
   # The Kafka package version must equal the installed PySpark version.
@@ -29,16 +29,21 @@ spark:
 thresholds:
   occupancy_warning_pct: 85
   occupancy_critical_pct: 95
-  wait_window_minutes: 15
-  wait_slide_minutes: 5
-  # PLACEHOLDERS: agree real limits as a team.
+
+  wait_window_minutes: 1440
+  wait_slide_minutes: 360
+
   wait_limit_minutes:
-    ER: 60
-    ICU: 30
-    SURGERY: 120
-    CARDIOLOGY: 60
-    GENERAL_WARD: 90
-    PEDIATRICS: 45
+    EMERGENCY: 180
+    ICU: 180
+    CARDIOLOGY: 180
+    NEUROLOGY: 180
+    ONCOLOGY: 180
+    ORTHOPEDICS: 180
+    GENERAL_SURGERY: 180
+    GYNECOLOGY: 180
+    PEDIATRICS: 180
+    DERMATOLOGY: 180
 
 sqlserver:
   host: localhost

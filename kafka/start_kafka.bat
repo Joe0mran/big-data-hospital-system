@@ -1,10 +1,20 @@
 @echo off
-REM Owner: M1. Starts Kafka in KRaft mode. Adjust KAFKA_HOME if Kafka is not in C:\kafka.
-REM First time only: run  start_kafka.bat first   (generates a cluster id and formats storage)
-set KAFKA_HOME=C:\kafka
-cd /d %KAFKA_HOME%
-if "%1"=="first" (
-  for /f %%i in ('bin\windows\kafka-storage.bat random-uuid') do set CLUSTER_ID=%%i
-  bin\windows\kafka-storage.bat format --standalone -t %CLUSTER_ID% -c config\server.properties
+setlocal
+
+REM Owner: M1. Starts Kafka in KRaft mode.
+
+set "KAFKA_HOME=C:\kafka"
+set "KAFKA_HEAP_OPTS=-Xms1G -Xmx1G"
+
+if not exist "%KAFKA_HOME%\bin\windows\kafka-server-start.bat" (
+    echo ERROR: Kafka installation not found at %KAFKA_HOME%
+    exit /b 1
 )
-bin\windows\kafka-server-start.bat config\server.properties
+
+cd /d "%KAFKA_HOME%" || exit /b 1
+
+echo Starting Kafka Broker...
+
+call bin\windows\kafka-server-start.bat config\server.properties
+
+endlocal
