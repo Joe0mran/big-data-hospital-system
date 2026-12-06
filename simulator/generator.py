@@ -45,11 +45,24 @@ def _load(lo):
     df["source_row"] = range(1, len(df) + 1)   # 1 = first data row
     adm = _to_ts(df["Admission_Date"])
     dis = _to_ts(df["Discharge_Date"])
-    # time used only for ordering: own time, else the other date, else the start
+    days = pd.to_numeric(df["Length_of_Stay_Days"], errors="coerce")
+
+    # stay repairs (contract 4.1)
+    need_fix = adm.notna() & (dis.isna() | (dis < adm))
+    good_days = days.between(0, 60)
+    fixed = need_fix & good_days
+    new_dis = adm + pd.to_timedelta(days, unit="D")
+    dis = dis.where(~fixed, new_dis)
+    df.loc[fixed, "Discharge_Date"] = new_dis[fixed].dt.strftime("%Y-%m-%d %H:%M:%S.%f")
+
+    # a bad admission date gets no discharge event
+    df["send_discharge"] = adm.notna()
     df["t_adm"] = adm.fillna(dis).fillna(lo)
     df["t_dis"] = dis.fillna(adm).fillna(lo)
-    return df
 
+    # cannot be repaired: leave the whole stay out
+    cannot_fix = need_fix & ~good_days
+    return df[~cannot_fix].reset_index(drop=True)
 
 def flow_events(df, lo, hi):
     """Return (time, source_row, order, key, value) for ADMISSION and DISCHARGE."""
@@ -69,7 +82,7 @@ def flow_events(df, lo, hi):
             }
             out.append((r.t_adm, row, 0, pid, value))
 
-        if lo <= r.t_dis < hi:
+        if r.send_discharge and lo <= r.t_dis < hi:
             value = {
                 "event_id": f"{pid}|DISCHARGE|{r.Discharge_Date}",
                 "event_type": "DISCHARGE",
