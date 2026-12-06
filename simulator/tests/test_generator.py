@@ -2,7 +2,7 @@
 import pandas as pd
 import pytest
 
-from simulator.generator import CSV_PATH, TOPIC_WAIT, _build
+from simulator.generator import CSV_PATH, TOPIC_WAIT, _build, _to_ts
 
 
 @pytest.fixture(scope="module")
@@ -24,13 +24,18 @@ def kind_of(event):
     return event.value.get("event_type", "WAIT")
 
 
-def test_three_events_per_stay(raw, events):
+def test_events_per_stay(raw, events):
     kinds = {}
     for e in events:
         kinds.setdefault(e.value["source_row"], []).append(kind_of(e))
     assert len(kinds) == len(raw)
-    for found in kinds.values():
-        assert sorted(found) == ["ADMISSION", "DISCHARGE", "WAIT"]
+
+    adm = _to_ts(raw["Admission_Date"])
+    for row, found in kinds.items():
+        if pd.isna(adm[row - 1]):          # bad admission date: no discharge
+            assert sorted(found) == ["ADMISSION", "WAIT"]
+        else:
+            assert sorted(found) == ["ADMISSION", "DISCHARGE", "WAIT"]
 
 
 def test_ids_unique_per_event_type(events):
@@ -52,7 +57,7 @@ def test_duplicate_rows_share_an_id(raw, events):
     assert len(dups) > 0
     for rows in dups.groupby(list(raw.columns)).groups.values():
         for kind in ["ADMISSION", "DISCHARGE", "WAIT"]:
-            ids = {id_of[(i + 1, kind)] for i in rows}
+            ids = {id_of.get((i + 1, kind)) for i in rows}
             assert len(ids) == 1
 
 
@@ -73,5 +78,8 @@ def test_raw_values_are_untouched(raw, events):
             assert v["wait_minutes_raw"] == r["Wait_Time_Minutes"]
         elif v["event_type"] == "ADMISSION":
             assert v["event_ts"] == r["Admission_Date"]
-        else:
-            assert v["event_ts"] == r["Discharge_Date"]
+        elif v["event_ts"] != r["Discharge_Date"]:
+            # the only allowed change: a repaired discharge (contract 4.1)
+            old = pd.to_datetime(r["Discharge_Date"].strip() or None, errors="coerce", format="mixed")
+            adm = pd.to_datetime(r["Admission_Date"], errors="coerce", format="mixed")
+            assert pd.isna(old) or old < adm
