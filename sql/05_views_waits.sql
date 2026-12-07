@@ -1,4 +1,8 @@
--- reads two tables Job B writes:
+-- Day 2 Task 3: SQL views for waits. Owner: M5 (Mohannad).
+-- Put this code in: sql/05_views_waits.sql (replace the whole stub)
+-- Run it in SSMS against HospitalDB, after the tables exist.
+--
+-- It reads two tables Job B writes:
 --   wait_stats: one row per department per 1-day window
 --   alerts:     one row per alert that fired
 -- A view is a saved SELECT. The dashboard reads views, not raw tables.
