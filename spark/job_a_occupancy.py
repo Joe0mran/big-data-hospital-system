@@ -97,6 +97,3 @@ def alerts_stream(occupancy_df):
             timeMode="None",
         )
     )
-
-def alerts_stream(occupancy_df):
-    raise NotImplementedError
