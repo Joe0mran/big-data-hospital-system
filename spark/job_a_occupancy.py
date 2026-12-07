@@ -3,7 +3,7 @@ Spark job A: running bed occupancy, availability, status, occupancy alerts.
 Owner: M4
 
 TODO (Day 1: 7 h, Day 2: 6 h):
-- ADMISSION +1, DISCHARGE -1, TRANSFER -1 source and +1 destination (explode into two rows).
+- ADMISSION +1, DISCHARGE -1.
 - Group by department, sum, add starting_occupied from department_ref (update mode).
 - available = total_beds - occupied; occupancy_pct; clamp 0..total_beds; status OK / WARNING / CRITICAL.
 - Alerts only when a department moves into WARNING or CRITICAL.
@@ -22,6 +22,49 @@ from pyspark.sql.types import (
 )
 
 from config.settings import load_config
+
+# Columns of the alerts table (team contract section 6).
+ALERT_SCHEMA = StructType([
+    StructField("alert_ts", TimestampType()),
+    StructField("department", StringType()),
+    StructField("alert_type", StringType()),
+    StructField("severity", StringType()),
+    StructField("value", DoubleType()),
+    StructField("threshold", DoubleType()),
+    StructField("message", StringType()),
+])
+
+
+class _OccupancyAlertProcessor(StatefulProcessor):
+    """Remember each department's last status; alert when it changes to a bad one."""
+
+    def __init__(self, warning_pct, critical_pct):
+        self._thresholds = {"WARNING": warning_pct, "CRITICAL": critical_pct}
+
+    def init(self, handle):
+        self._last_status = handle.getValueState("last_status", "status string")
+
+    def handleInputRows(self, key, rows, timerValues):
+        department = key[0]
+        # A department never seen before counts as OK.
+        last = self._last_status.get()[0] if self._last_status.exists() else "OK"
+
+        for row in rows:
+            status = row["status"]
+            if status != last and status in self._thresholds:
+                yield Row(
+                    alert_ts=row["updated_at"],
+                    department=department,
+                    alert_type="OCCUPANCY",
+                    severity=status,
+                    value=float(row["occupancy_pct"]),
+                    threshold=float(self._thresholds[status]),
+                    message=f"{department} occupancy {row['occupancy_pct']}% is {status}",
+                )
+            last = status
+
+        self._last_status.update((last,))
+
 
 def occupancy_stream(events_df, ref_df):
     cfg = load_config()
@@ -80,7 +123,25 @@ def occupancy_stream(events_df, ref_df):
 
 
 def alerts_stream(occupancy_df):
+    """Alerts for departments that move into WARNING or CRITICAL.
+
+    occupancy_df is the streaming output of occupancy_stream. Write the result
+    with outputMode("update").
+    """
     cfg = load_config()["thresholds"]
+
+    spark = occupancy_df.sparkSession
+    # transformWithState needs the RocksDB state store.
+    spark.conf.set(
+        "spark.sql.streaming.stateStore.providerClass",
+        "org.apache.spark.sql.execution.streaming.state.RocksDBStateStoreProvider",
+    )
+    # Spark refuses a stateful step after an aggregation in update mode because
+    # a watermark could drop rows. This query has no watermark, so turn it off.
+    spark.conf.set(
+        "spark.sql.streaming.statefulOperator.checkCorrectness.enabled",
+        "false",
+    )
 
     processor = _OccupancyAlertProcessor(
         warning_pct=cfg["occupancy_warning_pct"],
@@ -93,7 +154,7 @@ def alerts_stream(occupancy_df):
         .transformWithState(
             statefulProcessor=processor,
             outputStructType=ALERT_SCHEMA,
-            outputMode="Append",
+            outputMode="Update",
             timeMode="None",
         )
     )

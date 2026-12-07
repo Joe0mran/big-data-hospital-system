@@ -1,13 +1,15 @@
 ##Owner: M4
 
+import json
 import os
 import sys
+from datetime import datetime
 
 import pytest
 from pyspark.sql import SparkSession
 
 from spark.common import PATIENT_FLOW_SCHEMA
-from spark.job_a_occupancy import occupancy_stream
+from spark.job_a_occupancy import alerts_stream, occupancy_stream
 
 
 def test_three_events_give_expected_occupancy():
@@ -142,3 +144,114 @@ def test_status_thresholds(spark):
 
     assert result["ONCOLOGY"]["status"] == "CRITICAL"
     assert result["ONCOLOGY"]["occupancy_pct"] == 95.0
+
+
+# --- Alerts -------------------------------------------------------------------
+# alerts_stream is stateful, so these tests run a real stream: each file written
+# to the source folder is processed as one micro-batch.
+class AlertStream:
+    def __init__(self, source_df, folder, name):
+        self.spark = source_df.sparkSession
+        self.folder = folder
+        self.batches = 0
+        self.seen = 0
+        self.name = name
+        self.query = (
+            alerts_stream(source_df)
+            .writeStream
+            .format("memory")
+            .queryName(name)
+            .outputMode("update")
+            .option("checkpointLocation", str(folder.parent / f"checkpoint_{name}"))
+            .start()
+        )
+
+    def send(self, rows):
+        """Process one micro-batch and return only the alerts it produced."""
+        self.batches += 1
+        path = self.folder / f"batch_{self.batches}.json"
+        path.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+        self.query.processAllAvailable()
+        alerts = self.spark.table(self.name).orderBy("alert_ts").collect()
+        new, self.seen = alerts[self.seen:], len(alerts)
+        return new
+
+
+def occupancy_row(pct, status, minute):
+    return {
+        "department": "ICU",
+        "occupancy_pct": pct,
+        "status": status,
+        "updated_at": f"2026-12-04T10:{minute:02d}:00Z",
+    }
+
+
+@pytest.fixture
+def alerts(spark, tmp_path, request):
+    folder = tmp_path / "occupancy"
+    folder.mkdir()
+    source = spark.readStream.schema(
+        "department string, occupancy_pct double, status string, updated_at timestamp"
+    ).json(str(folder))
+    stream = AlertStream(source, folder, request.node.name)
+    yield stream
+    stream.query.stop()
+
+
+def test_no_alert_while_ok(alerts):
+    assert alerts.send([occupancy_row(50.0, "OK", 1)]) == []
+    assert alerts.send([occupancy_row(84.0, "OK", 2)]) == []
+
+
+def test_one_alert_when_crossing_into_warning(alerts):
+    assert alerts.send([occupancy_row(80.0, "OK", 1)]) == []
+    new = alerts.send([occupancy_row(85.0, "WARNING", 2)])
+
+    assert len(new) == 1
+    assert new[0].asDict() == {
+        "alert_ts": datetime.fromisoformat("2026-12-04T10:02:00+00:00")
+        .astimezone().replace(tzinfo=None),
+        "department": "ICU",
+        "alert_type": "OCCUPANCY",
+        "severity": "WARNING",
+        "value": 85.0,
+        "threshold": 85.0,
+        "message": "ICU occupancy 85.0% is WARNING",
+    }
+
+
+def test_one_alert_when_crossing_into_critical(alerts):
+    alerts.send([occupancy_row(90.0, "WARNING", 1)])
+    new = alerts.send([occupancy_row(95.0, "CRITICAL", 2)])
+
+    assert [(a.severity, a.value, a.threshold) for a in new] == [("CRITICAL", 95.0, 95.0)]
+
+
+def test_no_alert_when_status_stays_the_same(alerts):
+    assert len(alerts.send([occupancy_row(86.0, "WARNING", 1)])) == 1
+    assert alerts.send([occupancy_row(90.0, "WARNING", 2)]) == []
+    assert len(alerts.send([occupancy_row(96.0, "CRITICAL", 3)])) == 1
+    assert alerts.send([occupancy_row(99.0, "CRITICAL", 4)]) == []
+
+
+def test_alerts_work_on_occupancy_stream_output(spark, tmp_path):
+    folder = tmp_path / "events"
+    folder.mkdir()
+    reference = spark.createDataFrame(
+        [("ICU", 20, 16)], ["department", "total_beds", "starting_occupied"]
+    )
+    events = spark.readStream.schema(PATIENT_FLOW_SCHEMA).json(str(folder))
+    stream = AlertStream(occupancy_stream(events, reference), folder, "chained")
+
+    def admission(event_id):
+        values = make_event(event_id, "ADMISSION", event_id, "ICU", 20)
+        return dict(zip(PATIENT_FLOW_SCHEMA.fieldNames(), values))
+
+    try:
+        first = stream.send([admission("e1")])   # 17/20 = 85%
+        second = stream.send([admission("e2")])  # 18/20 = 90%
+    finally:
+        stream.query.stop()
+
+    assert [a.severity for a in first] == ["WARNING"]
+    assert second == []
