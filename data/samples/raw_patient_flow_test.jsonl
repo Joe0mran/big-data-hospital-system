@@ -1,0 +1,2 @@
+{"event_id":"T1|ADMISSION|2025-03-04 09:15:00.000000","event_type":"ADMISSION","patient_id":"","department":"icu","event_ts":"2025-03-04 09:15:00.000000","source_row":1}
+{"event_id":"T2|TRANSFER|2025-03-04 09:15:00.000000","event_type":"TRANSFER","patient_id":"P100","department":"icu","event_ts":"2025-03-04 09:15:00.000000","source_row":2}
