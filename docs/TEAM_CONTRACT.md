@@ -1,6 +1,6 @@
 # Team Contract: Hospital Bed Occupancy Pipeline
 
-**Version 1.0.** Everything here is frozen once all six members have acknowledged it (list at the bottom).
+**Version 1.1.** Everything here is frozen once all six members have acknowledged it (list at the bottom).
 After that, nothing in sections 2 to 8 changes without a pull request that all six approve.
 If you need a change, open the pull request, tell the group chat, and keep working against the current version until it is merged.
 
@@ -63,7 +63,7 @@ Rules:
 | `event_type` | string | `ADMISSION` or `DISCHARGE` (the "Transferred" outcome is a normal `DISCHARGE`) |
 | `patient_id` | string | as in the file, may be empty |
 | `department` | string | as in the file (`" icu "`, `"Emergancy"`, `"?"`, blank...) |
-| `event_ts` | string | as in the file, may be date-only or unparseable |
+| `event_ts` | string | as in the file, may be unparseable (`02/30/2025`, `not-a-date`, `2025-13-40`). A repaired discharge time (section 4.1) is written in the file's format `yyyy-MM-dd HH:mm:ss.ffffff`. |
 | `source_row` | integer | row number in the CSV, for tracing |
 
 ### 3.2 Raw wait times (`hospital.raw.wait_times`), written by M2/M1, all values are strings
@@ -132,9 +132,24 @@ M1's reader counts by `reject_reason`, so use exactly these values. Duplicates a
 
 - M2 fills the TBD cells **before noon on Day 1**: `total_beds` = peak patients present at once in the replay slice + 15%, rounded up. `starting_occupied` = patients already admitted and not yet discharged at the slice start.
 - M2 also publishes the full variant list (every raw spelling found, one per line, with its canonical code) as the NiFi lookup source.
-- `"?"`, `"Unknown"` and blank map to nothing and are rejected as `UNKNOWN_DEPARTMENT`.
+- `"?"`, `"Unknown"`, `"NULL"` / `"null"` and blank map to nothing and are rejected as `UNKNOWN_DEPARTMENT`. Rule of thumb: anything that is not in the variants list is rejected.
+- M2 sends a blank department as an empty string `""`, never as JSON `null`, so every raw value stays a string.
 
 **Replay slice (proposed, M2 confirms):** 2026-04-26 to 2026-06-25, the last 60 days of the file.
+
+### 4.1 Stay-level repairs (done by M2 before sending)
+
+Some problems belong to a whole stay, not to one event, so NiFi cannot see or fix them (a missing discharge date means there is no discharge event at all). M2 handles them when turning rows into events. No new reject reason is needed.
+
+| Problem in the file | Rows* | Decision |
+|---|---|---|
+| Discharge date missing | 500 | `discharge = admission + Length_of_Stay_Days` |
+| Discharge before admission | 400 | same rule: recompute from admission + `Length_of_Stay_Days` |
+| Admission date unparseable | 302 | send the admission event unchanged (NiFi rejects it as `BAD_TIMESTAMP`) and send **no** discharge event |
+| `Length_of_Stay_Days` outside 0..60 when a repair is needed | few | exclude the whole stay: send neither event |
+
+\*Counts after removing exact duplicate rows (509 and 405 before). Why this rule: the stay-length column is reliable in these rows, and in the normal rows 99.4% have (discharge - admission) equal to it. Rejecting a discharge instead would leave the admission counted forever and inflate occupancy.
+M2 reports how many stays were repaired and excluded in the dirt profile, and the report states this as a design decision.
 
 ---
 
@@ -251,6 +266,7 @@ A module is done when:
 | Dirt profile table | M2 | Day 1, noon | |
 | Raw event fixtures (dirty rows included) | M2 | Day 1, evening | |
 | Long-wait limit confirmed after seeing real window averages | M5 | Day 2 | 180 min |
+| Counts of repaired and excluded stays (section 4.1) added to the dirt profile | M2 | Day 1, noon | |
 
 ## 12. Acknowledgement
 
