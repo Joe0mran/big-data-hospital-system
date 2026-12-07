@@ -1,6 +1,5 @@
 """
 Spark Job B, Day 2 Task 1 + Task 4 settings. Owner: M5 (Mohannad).
-Put this code in: spark/job_b_patterns.py  (replace the whole stub)
 
 Task 1: count admissions and discharges per department,
         by weekday and hour of the event time.
@@ -16,11 +15,7 @@ import os
 from pyspark.sql import functions as F
 from pyspark.sql.types import IntegerType, StringType, StructField, StructType
 
-# --- The contract numbers, in one place -----------------------------------
-WATERMARK = "1 hour"          # same as Day 1, bounds duplicate state
-TRIGGER_SECONDS = 10          # Task 4: a micro-batch every 10 seconds
-SHUFFLE_PARTITIONS = 4        # Task 4: small data, 4 is enough
-CHECKPOINT_DIR = "C:/tmp/checkpoints"
+from config.settings import load_config
 
 # One checkpoint folder per query, names fixed by the contract.
 QUERY_NAMES = ["job_b_wait_stats", "job_b_wait_alerts", "job_b_flow_by_hour"]
@@ -69,7 +64,8 @@ def parse_patient_flow(df):
     )
 
     if parsed.isStreaming:
-        parsed = parsed.withWatermark("event_ts", WATERMARK)
+        watermark = load_config()["spark"]["watermark"]
+        parsed = parsed.withWatermark("event_ts", watermark)
 
     valid = (
         parsed.filter(F.col("event_id").isNotNull() & (F.col("event_id") != ""))
@@ -78,8 +74,13 @@ def parse_patient_flow(df):
               .filter(F.col("department").isin(DEPARTMENTS))
               .filter(F.col("event_ts").isNotNull())
               .filter(F.col("total_beds").isNotNull() & (F.col("total_beds") > 0))
-              .dropDuplicates(["event_id"])
     )
+    # In a stream, only remember ids for as long as the watermark.
+    if valid.isStreaming:
+        valid = valid.dropDuplicatesWithinWatermark(["event_id"])
+    else:
+        valid = valid.dropDuplicates(["event_id"])
+
     return valid.select(
         "event_id", "event_type", "patient_id", "department",
         "event_ts", "total_beds", "processed_ts",
@@ -133,8 +134,8 @@ def flow_by_hour_stream(events_df):
 def streaming_settings():
     """Settings M6's launcher must use for every Job B query.
 
-    Trigger 10 seconds: Spark processes a micro-batch every 10s,
-    not as fast as it can. Shuffle partitions 4: default 200 is
+    Trigger: Spark processes a micro-batch at a fixed interval,
+    not as fast as it can. Few shuffle partitions: default 200 is
     wasteful for this data size. One checkpoint folder per query:
     if a query restarts, it resumes from its checkpoint instead of
     re-reading everything and duplicating rows.
@@ -142,10 +143,11 @@ def streaming_settings():
     http://localhost:4040 -> Structured Streaming tab, read
     "Process Rate" (rows/sec) for each query.
     """
+    spark_cfg = load_config()["spark"]
     return {
-        "trigger_seconds": TRIGGER_SECONDS,
-        "shuffle_partitions": SHUFFLE_PARTITIONS,
+        "trigger_seconds": spark_cfg["trigger_seconds"],
+        "shuffle_partitions": spark_cfg["shuffle_partitions"],
         "checkpoint_paths": {
-            name: os.path.join(CHECKPOINT_DIR, name) for name in QUERY_NAMES
+            name: os.path.join(spark_cfg["checkpoint_dir"], name) for name in QUERY_NAMES
         },
     }

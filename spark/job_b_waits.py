@@ -1,10 +1,7 @@
 from pyspark.sql import functions as F
 from pyspark.sql.types import IntegerType, StringType, StructField, StructType
 
-WATERMARK = "1 hour"   # how late an event may be before Spark drops it
-WINDOW = "1 day"       # each statistics window covers one day
-SLIDE = "6 hours"      # a new window starts every 6 hours
-WAIT_LIMIT = 180       # alert if the average wait passes 180 minutes
+from config.settings import load_config
 
 DEPARTMENTS = [
     "EMERGENCY", "ICU", "CARDIOLOGY", "NEUROLOGY", "ONCOLOGY",
@@ -51,10 +48,12 @@ def parse_wait_times(df):
     )
 
     # Watermark, streaming only, set once here and nowhere else:
-    # events more than 1 hour behind the newest seen_ts are dropped.
-    # Setting it again in Task 2 makes Spark reject the query.
+    # events further behind the newest seen_ts than the configured
+    # watermark are dropped. Setting it again in Task 2 makes Spark
+    # reject the query.
     if parsed.isStreaming:
-        parsed = parsed.withWatermark("seen_ts", WATERMARK)
+        watermark = load_config()["spark"]["watermark"]
+        parsed = parsed.withWatermark("seen_ts", watermark)
 
     # Keep only rows that follow the contract. Bad rows are dropped,
     # not sent to the rejected topic: rejecting raw rows is NiFi's job,
@@ -68,8 +67,13 @@ def parse_wait_times(df):
               .filter(F.col("arrival_ts") <= F.col("seen_ts"))
               .filter(F.col("wait_minutes").isNotNull())
               .filter((F.col("wait_minutes") >= 0) & (F.col("wait_minutes") <= 1000))
-              .dropDuplicates(["event_id"])
     )
+    # In a stream, only remember ids for as long as the watermark.
+    if valid.isStreaming:
+        valid = valid.dropDuplicatesWithinWatermark(["event_id"])
+    else:
+        valid = valid.dropDuplicates(["event_id"])
+
     return valid.select(
         "event_id", "patient_id", "department",
         "arrival_ts", "seen_ts", "wait_minutes", "processed_ts",
@@ -94,12 +98,16 @@ def wait_stats_stream(waits_df):
     per 1-day window sliding 6 hours. Input must be parse_wait_times
     output. Output columns are exactly the wait_stats table columns.
     """
+    thresholds = load_config()["thresholds"]
+    window = f"{thresholds['wait_window_minutes']} minutes"
+    slide = f"{thresholds['wait_slide_minutes']} minutes"
+
     return (
         waits_df
         # One group per (window, department). This is a wide
         # transformation: Spark shuffles rows to group them.
         .groupBy(
-            F.window(F.col("seen_ts"), WINDOW, SLIDE).alias("w"),
+            F.window(F.col("seen_ts"), window, slide).alias("w"),
             F.col("department"),
         )
         .agg(
@@ -131,23 +139,29 @@ def wait_alerts_stream(wait_stats_df):
     Alert is on the window average, never per patient: 180 minutes
     would flag about 40% of single patients.
     """
+    limits = load_config()["thresholds"]["wait_limit_minutes"]
+    # Look up each row's limit by its department.
+    limit = F.create_map(
+        *[F.lit(item) for pair in limits.items() for item in pair]
+    )[F.col("department")]
+
     return (
         wait_stats_df
-        .filter(F.col("avg_wait_min") > WAIT_LIMIT)
+        .filter(F.col("avg_wait_min") > limit)
         .select(
             F.col("window_end").alias("alert_ts"),
             F.col("department"),
             F.lit("LONG_WAIT").alias("alert_type"),
             F.lit("WARNING").alias("severity"),
             F.col("avg_wait_min").alias("value"),
-            F.lit(WAIT_LIMIT).alias("threshold"),
+            limit.alias("threshold"),
             F.concat(
                 F.lit("Average wait "),
                 F.format_number(F.col("avg_wait_min"), 1),
                 F.lit(" minutes in "),
                 F.col("department"),
                 F.lit(" exceeded the limit of "),
-                F.lit(WAIT_LIMIT),
+                limit,
                 F.lit(" minutes in the window starting "),
                 F.date_format(F.col("window_start"), "yyyy-MM-dd HH:mm"),
             ).alias("message"),
