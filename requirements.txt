@@ -5,3 +5,5 @@ pandas
 matplotlib
 pyodbc
 pytest
+pyarrow
+protobuf
