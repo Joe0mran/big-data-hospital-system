@@ -84,3 +84,5 @@ SELECT 'flow_by_hour', COUNT(*) FROM dbo.flow_by_hour
 UNION ALL
 SELECT 'alerts', COUNT(*) FROM dbo.alerts;
 GO
+
+SELECT COUNT(*) FROM dbo.department_ref;
