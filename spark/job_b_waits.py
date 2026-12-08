@@ -145,14 +145,17 @@ def wait_alerts_stream(wait_stats_df):
         *[F.lit(item) for pair in limits.items() for item in pair]
     )[F.col("department")]
 
+    # No filter: OK rows let the writer delete a partial-window alert
+    # whose average later fell back under the limit. Only WARNING rows
+    # are written to alerts (see run_job_b.make_wait_alert_writer).
     return (
         wait_stats_df
-        .filter(F.col("avg_wait_min") > limit)
         .select(
             F.col("window_end").alias("alert_ts"),
             F.col("department"),
             F.lit("LONG_WAIT").alias("alert_type"),
-            F.lit("WARNING").alias("severity"),
+            F.when(F.col("avg_wait_min") > limit, "WARNING")
+            .otherwise("OK").alias("severity"),
             F.col("avg_wait_min").alias("value"),
             limit.alias("threshold"),
             F.concat(

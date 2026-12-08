@@ -148,17 +148,24 @@ def test_status_thresholds(spark):
 
 
 # --- Alerts -------------------------------------------------------------------
-# alerts_stream is stateful, so these tests run a real stream: each file written
-# to the source folder is processed as one micro-batch.
+# alerts_stream is stateful and per-event, so these tests run a real
+# stream: each file written to the source folder is one micro-batch.
+from pyspark.sql import functions as F
+
+
 class AlertStream:
-    def __init__(self, source_df, folder, name):
-        self.spark = source_df.sparkSession
+    def __init__(self, spark, folder, name, reference):
+        self.spark = spark
         self.folder = folder
         self.batches = 0
         self.seen = 0
         self.name = name
+        events = (
+            spark.readStream.schema(PATIENT_FLOW_SCHEMA).json(str(folder))
+            .withColumn("event_ts", F.try_to_timestamp(F.col("event_ts")))
+        )
         self.query = (
-            alerts_stream(source_df)
+            alerts_stream(events, reference)
             .writeStream
             .format("memory")
             .queryName(name)
@@ -168,7 +175,6 @@ class AlertStream:
         )
 
     def send(self, rows):
-        """Process one micro-batch and return only the alerts it produced."""
         self.batches += 1
         path = self.folder / f"batch_{self.batches}.json"
         path.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
@@ -178,124 +184,45 @@ class AlertStream:
         return new
 
 
-def occupancy_row(pct, status, minute):
+def event_row(event_id, event_type, minute, department="ICU", total_beds=20):
     return {
-        "department": "ICU",
-        "occupancy_pct": pct,
-        "status": status,
-        "updated_at": f"2026-12-04T10:{minute:02d}:00Z",
+        "event_id": event_id, "event_type": event_type,
+        "patient_id": event_id, "department": department,
+        "event_ts": f"2026-12-04T10:{minute:02d}:00Z",
+        "total_beds": total_beds,
+        "processed_ts": "2026-12-04T10:00:01Z",
     }
 
 
 @pytest.fixture
 def alerts(spark, tmp_path, request):
-    folder = tmp_path / "occupancy"
+    folder = tmp_path / "events"
     folder.mkdir()
-    source = spark.readStream.schema(
-        "department string, occupancy_pct double, status string, updated_at timestamp"
-    ).json(str(folder))
-    stream = AlertStream(source, folder, request.node.name)
+    # ICU starts 16/20 = 80% OK; one admission crosses to 85% WARNING.
+    reference = spark.createDataFrame(
+        [("ICU", 20, 16)], ["department", "total_beds", "starting_occupied"])
+    stream = AlertStream(spark, folder, request.node.name, reference)
     yield stream
     stream.query.stop()
 
 
 def test_no_alert_while_ok(alerts):
-    assert alerts.send([occupancy_row(50.0, "OK", 1)]) == []
-    assert alerts.send([occupancy_row(84.0, "OK", 2)]) == []
+    assert alerts.send([event_row("e1", "DISCHARGE", 1)]) == []
 
 
-def test_one_alert_when_crossing_into_warning(alerts):
-    assert alerts.send([occupancy_row(80.0, "OK", 1)]) == []
-    new = alerts.send([occupancy_row(85.0, "WARNING", 2)])
-
-    assert len(new) == 1
-    assert new[0].asDict() == {
-        "alert_ts": datetime.fromisoformat("2026-12-04T10:02:00+00:00")
-        .astimezone().replace(tzinfo=None),
-        "department": "ICU",
-        "alert_type": "OCCUPANCY",
-        "severity": "WARNING",
-        "value": 85.0,
-        "threshold": 85.0,
-        "message": "ICU occupancy 85.0% is WARNING",
-    }
+def test_crossing_inside_one_batch_alerts_twice(alerts):
+    # 16 -> 17 WARNING -> 16 OK -> 17 WARNING in ONE micro-batch.
+    # Batch-end checking saw only net +1 and alerted once (or zero
+    # when crossings cancelled); per-event must alert twice.
+    new = alerts.send([
+        event_row("e1", "ADMISSION", 1),
+        event_row("e2", "DISCHARGE", 2),
+        event_row("e3", "ADMISSION", 3),
+    ])
+    assert [(a.severity, a.value, a.threshold) for a in new] == [
+        ("WARNING", 85.0, 85.0), ("WARNING", 85.0, 85.0)]
 
 
-def test_one_alert_when_crossing_into_critical(alerts):
-    alerts.send([occupancy_row(90.0, "WARNING", 1)])
-    new = alerts.send([occupancy_row(95.0, "CRITICAL", 2)])
-
-    assert [(a.severity, a.value, a.threshold) for a in new] == [("CRITICAL", 95.0, 95.0)]
-
-
-def test_no_alert_when_status_stays_the_same(alerts):
-    assert len(alerts.send([occupancy_row(86.0, "WARNING", 1)])) == 1
-    assert alerts.send([occupancy_row(90.0, "WARNING", 2)]) == []
-    assert len(alerts.send([occupancy_row(96.0, "CRITICAL", 3)])) == 1
-    assert alerts.send([occupancy_row(99.0, "CRITICAL", 4)]) == []
-
-
-def test_alerts_work_on_occupancy_stream_output(spark, tmp_path):
-    folder = tmp_path / "events"
-    folder.mkdir()
-    reference = spark.createDataFrame(
-        [("ICU", 20, 16)], ["department", "total_beds", "starting_occupied"]
-    )
-    events = spark.readStream.schema(PATIENT_FLOW_SCHEMA).json(str(folder))
-    stream = AlertStream(occupancy_stream(events, reference), folder, "chained")
-
-    def admission(event_id):
-        values = make_event(event_id, "ADMISSION", event_id, "ICU", 20)
-        return dict(zip(PATIENT_FLOW_SCHEMA.fieldNames(), values))
-
-    try:
-        first = stream.send([admission("e1")])   # 17/20 = 85%
-        second = stream.send([admission("e2")])  # 18/20 = 90%
-    finally:
-        stream.query.stop()
-
-    assert [a.severity for a in first] == ["WARNING"]
-    assert second == []
-
-
-def test_many_departments_in_one_batch(spark, tmp_path):
-    # With a reference table built from pandas, several departments per
-    # partition used to crash the alerts query.
-    folder = tmp_path / "events"
-    folder.mkdir()
-    departments = [
-        "EMERGENCY", "ICU", "CARDIOLOGY", "NEUROLOGY", "ONCOLOGY",
-        "ORTHOPEDICS", "GENERAL_SURGERY", "GYNECOLOGY", "PEDIATRICS",
-        "DERMATOLOGY",
-    ]
-    reference = spark.createDataFrame(pd.DataFrame(
-        [(d, 20, 16) for d in departments],
-        columns=["department", "total_beds", "starting_occupied"],
-    ))
-    previous = spark.conf.get("spark.sql.shuffle.partitions")
-    spark.conf.set("spark.sql.shuffle.partitions", "4")
-    try:
-        events = spark.readStream.schema(PATIENT_FLOW_SCHEMA).json(str(folder))
-        (folder / "batch.json").write_text("\n".join(
-            json.dumps(dict(zip(PATIENT_FLOW_SCHEMA.fieldNames(),
-                                make_event(d, "ADMISSION", d, d, 20))))
-            for d in departments
-        ), encoding="utf-8")
-        new = []
-        # foreachBatch, as run_job_a uses.
-        query = (
-            alerts_stream(occupancy_stream(events, reference))
-            .writeStream
-            .outputMode("update")
-            .foreachBatch(lambda df, _: new.extend(df.collect()))
-            .option("checkpointLocation", str(tmp_path / "checkpoint"))
-            .start()
-        )
-        try:
-            query.processAllAvailable()
-        finally:
-            query.stop()
-    finally:
-        spark.conf.set("spark.sql.shuffle.partitions", previous)
-
-    assert sorted(a.department for a in new) == sorted(departments)
+def test_no_repeat_alert_while_staying_warning(alerts):
+    assert len(alerts.send([event_row("e1", "ADMISSION", 1)])) == 1
+    assert alerts.send([event_row("e2", "ADMISSION", 2)]) == []

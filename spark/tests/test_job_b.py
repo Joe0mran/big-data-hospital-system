@@ -107,7 +107,8 @@ def test_alert_breach_and_non_breach(spark, tmp_path):
         "window_start", F.try_to_timestamp(F.col("window_start"))
     ).withColumn("window_end", F.try_to_timestamp(F.col("window_end")))
 
-    alerts = wait_alerts_stream(stats).collect()
+    alerts = [a for a in wait_alerts_stream(stats).collect()
+              if a.severity == "WARNING"]
     assert len(alerts) == 1
     assert alerts[0].department == "EMERGENCY"
     assert alerts[0].alert_type == "LONG_WAIT"
@@ -162,14 +163,24 @@ def test_flow_by_hour_counts(spark, tmp_path):
     }
 
 
-def test_wait_alerts_only_for_closed_windows(spark, tmp_path, monkeypatch):
-    # ICU starts at 300 minutes but its window average ends at 155, so it
-    # must not alert. EMERGENCY really is above the limit.
-    written = []
-    monkeypatch.setattr(
-        run_job_b, "write_upsert",
-        lambda df, table, keys: written.extend(df.collect()),
-    )
+def test_wait_alerts_final_window_and_false_alert_removed(
+        spark, tmp_path, monkeypatch):
+    # Update mode + reconciliation: ICU starts at 300 (partial false
+    # breach) then falls to 155, so its alert must be deleted.
+    # EMERGENCY breaches in a window that never closes (end of
+    # replay) and must still alert. Append mode missed those.
+    table = {}
+
+    def fake_upsert(df, table_name, keys):
+        for r in df.collect():
+            table[(str(r.alert_ts), r.department)] = r.value
+
+    def fake_delete(df, table_name, keys):
+        for r in df.collect():
+            table.pop((str(r.alert_ts), r.department), None)
+
+    monkeypatch.setattr(run_job_b, "write_upsert", fake_upsert)
+    monkeypatch.setattr(run_job_b, "delete_rows", fake_delete)
     folder = tmp_path / "waits"
     folder.mkdir()
     waits = parse_wait_times(
@@ -182,8 +193,8 @@ def test_wait_alerts_only_for_closed_windows(spark, tmp_path, monkeypatch):
         {"checkpoint_dir": str(tmp_path / "checkpoints"), "trigger_seconds": 1},
     )
 
-    def send(number, day, hour, department, wait):
-        ts = f"2026-04-{day}T{hour:02d}:00:00Z"
+    def send(number, hour, department, wait):
+        ts = f"2026-04-26T{hour:02d}:00:00Z"
         (folder / f"{number}.json").write_text(json.dumps({
             "event_id": f"e{number}", "patient_id": f"P{number}",
             "department": department, "arrival_ts": ts, "seen_ts": ts,
@@ -192,13 +203,11 @@ def test_wait_alerts_only_for_closed_windows(spark, tmp_path, monkeypatch):
         query.processAllAvailable()
 
     try:
-        send(1, 26, 1, "ICU", 300)
-        send(2, 26, 1, "EMERGENCY", 300)
-        send(3, 26, 2, "ICU", 10)
-        # Two much later events move the watermark and close the windows.
-        send(4, 28, 1, "CARDIOLOGY", 10)
-        send(5, 28, 2, "CARDIOLOGY", 10)
+        send(1, 1, "ICU", 300)
+        send(2, 1, "EMERGENCY", 300)
+        send(3, 2, "ICU", 10)
     finally:
         query.stop()
 
-    assert {row.department for row in written} == {"EMERGENCY"}
+    assert table
+    assert {dept for _, dept in table} == {"EMERGENCY"}
