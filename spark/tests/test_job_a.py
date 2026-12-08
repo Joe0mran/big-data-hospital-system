@@ -5,6 +5,7 @@ import os
 import sys
 from datetime import datetime
 
+import pandas as pd
 import pytest
 from pyspark.sql import SparkSession
 
@@ -255,3 +256,46 @@ def test_alerts_work_on_occupancy_stream_output(spark, tmp_path):
 
     assert [a.severity for a in first] == ["WARNING"]
     assert second == []
+
+
+def test_many_departments_in_one_batch(spark, tmp_path):
+    # With a reference table built from pandas, several departments per
+    # partition used to crash the alerts query.
+    folder = tmp_path / "events"
+    folder.mkdir()
+    departments = [
+        "EMERGENCY", "ICU", "CARDIOLOGY", "NEUROLOGY", "ONCOLOGY",
+        "ORTHOPEDICS", "GENERAL_SURGERY", "GYNECOLOGY", "PEDIATRICS",
+        "DERMATOLOGY",
+    ]
+    reference = spark.createDataFrame(pd.DataFrame(
+        [(d, 20, 16) for d in departments],
+        columns=["department", "total_beds", "starting_occupied"],
+    ))
+    previous = spark.conf.get("spark.sql.shuffle.partitions")
+    spark.conf.set("spark.sql.shuffle.partitions", "4")
+    try:
+        events = spark.readStream.schema(PATIENT_FLOW_SCHEMA).json(str(folder))
+        (folder / "batch.json").write_text("\n".join(
+            json.dumps(dict(zip(PATIENT_FLOW_SCHEMA.fieldNames(),
+                                make_event(d, "ADMISSION", d, d, 20))))
+            for d in departments
+        ), encoding="utf-8")
+        new = []
+        # foreachBatch, as run_job_a uses.
+        query = (
+            alerts_stream(occupancy_stream(events, reference))
+            .writeStream
+            .outputMode("update")
+            .foreachBatch(lambda df, _: new.extend(df.collect()))
+            .option("checkpointLocation", str(tmp_path / "checkpoint"))
+            .start()
+        )
+        try:
+            query.processAllAvailable()
+        finally:
+            query.stop()
+    finally:
+        spark.conf.set("spark.sql.shuffle.partitions", previous)
+
+    assert sorted(a.department for a in new) == sorted(departments)

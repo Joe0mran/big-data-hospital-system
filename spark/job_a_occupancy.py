@@ -150,6 +150,9 @@ def alerts_stream(occupancy_df):
 
     return (
         occupancy_df
+        # Shuffle again with a different partition count. Without this, Spark
+        # runs the totals and the alert state in one task and crashes.
+        .repartition(int(spark.conf.get("spark.sql.shuffle.partitions")) + 1, "department")
         .groupBy("department")
         .transformWithState(
             statefulProcessor=processor,
