@@ -18,6 +18,11 @@ Start this BEFORE the producer: read_kafka uses latest offsets.
 """
 
 import os
+import sys
+from pathlib import Path
+
+# Lets "python spark/run_job_x.py" find the project packages.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from spark.common import build_spark, read_kafka
 from spark.job_b_patterns import (
@@ -113,11 +118,14 @@ def start_query(df, query_name, table, keys, cfg):
     Output mode update: window statistics and hour counts are
     running totals, so each micro-batch sends changed rows only.
     write_upsert MERGEs them on the key, so no duplicates.
+    Wait alerts use append: a window is checked only after it
+    closes, so a half-filled window cannot raise a false alert.
     """
+    output_mode = "append" if query_name == QUERY_WAIT_ALERTS else "update"
     return (
         df.writeStream
         .queryName(query_name)
-        .outputMode("update")
+        .outputMode(output_mode)
         .foreachBatch(make_writer(table, keys))
         .option("checkpointLocation",
                 checkpoint_path(cfg["checkpoint_dir"], query_name))

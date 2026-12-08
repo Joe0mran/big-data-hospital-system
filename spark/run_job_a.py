@@ -17,6 +17,11 @@ so events sent before the job starts are not read.
 """
 
 import os
+import sys
+from pathlib import Path
+
+# Lets "python spark/run_job_x.py" find the project packages.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pyspark.sql import functions as F
 from pyspark.sql.types import StringType

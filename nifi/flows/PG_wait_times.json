@@ -1,0 +1,3160 @@
+{
+    "flowContents": {
+        "identifier": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+        "instanceIdentifier": "c0f19dbc-f431-3f92-60e6-c72ba36b10ae",
+        "name": "PG_wait_times",
+        "comments": "",
+        "position": {
+            "x": 640.0,
+            "y": 248.0
+        },
+        "processGroups": [],
+        "remoteProcessGroups": [],
+        "processors": [
+            {
+                "identifier": "532f48ef-01a2-1000-03e1-1a13d0334f19",
+                "instanceIdentifier": "9cfe4d43-852e-3d46-851a-10df85b47fbc",
+                "name": "Add processed timestamp",
+                "comments": "",
+                "position": {
+                    "x": -160.0,
+                    "y": -480.0
+                },
+                "type": "org.apache.nifi.processors.standard.UpdateRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "/processed_ts": "${now():format(\"yyyy-MM-dd'T'HH:mm:ss'Z'\", \"UTC\")}",
+                    "Record Writer": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Replacement Value Strategy": "literal-value"
+                },
+                "propertyDescriptors": {
+                    "/processed_ts": {
+                        "name": "/processed_ts",
+                        "displayName": "/processed_ts",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Replacement Value Strategy": {
+                        "name": "Replacement Value Strategy",
+                        "displayName": "Replacement Value Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48f1-01a2-1000-0849-faa3e9ab1bce",
+                "instanceIdentifier": "bc854891-02f4-3767-f99e-7f2bd511b170",
+                "name": "Publish rejected records",
+                "comments": "",
+                "position": {
+                    "x": 1232.0,
+                    "y": -536.0
+                },
+                "type": "org.apache.nifi.kafka.processors.PublishKafka",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-kafka-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "compression.type": "none",
+                    "acks": "all",
+                    "Message Demarcator": null,
+                    "Kafka Key Attribute Encoding": "utf-8",
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Record Metadata Strategy": "FROM_PROPERTIES",
+                    "Transactional ID Prefix": null,
+                    "Header Encoding": "UTF-8",
+                    "max.request.size": "1 MB",
+                    "Topic Name": "hospital.rejected",
+                    "Kafka Key": null,
+                    "partition": null,
+                    "Kafka Connection Service": "d3f10cd6-6076-3913-b657-9f003df6b971",
+                    "Publish Strategy": "USE_VALUE",
+                    "Record Key Writer": null,
+                    "Failure Strategy": "Route to Failure",
+                    "partitioner.class": "org.apache.kafka.clients.producer.internals.DefaultPartitioner",
+                    "Record Writer": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                    "Transactions Enabled": "true",
+                    "Message Key Field": null,
+                    "FlowFile Attribute Header Pattern": null
+                },
+                "propertyDescriptors": {
+                    "compression.type": {
+                        "name": "compression.type",
+                        "displayName": "Compression Type",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "acks": {
+                        "name": "acks",
+                        "displayName": "Delivery Guarantee",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Message Demarcator": {
+                        "name": "Message Demarcator",
+                        "displayName": "Message Demarcator",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Kafka Key Attribute Encoding": {
+                        "name": "Kafka Key Attribute Encoding",
+                        "displayName": "Kafka Key Attribute Encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Metadata Strategy": {
+                        "name": "Record Metadata Strategy",
+                        "displayName": "Record Metadata Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Transactional ID Prefix": {
+                        "name": "Transactional ID Prefix",
+                        "displayName": "Transactional ID Prefix",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Header Encoding": {
+                        "name": "Header Encoding",
+                        "displayName": "Header Encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "max.request.size": {
+                        "name": "max.request.size",
+                        "displayName": "Max Request Size",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Topic Name": {
+                        "name": "Topic Name",
+                        "displayName": "Topic Name",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Kafka Key": {
+                        "name": "Kafka Key",
+                        "displayName": "Kafka Key",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "partition": {
+                        "name": "partition",
+                        "displayName": "Partition",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Kafka Connection Service": {
+                        "name": "Kafka Connection Service",
+                        "displayName": "Kafka Connection Service",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Publish Strategy": {
+                        "name": "Publish Strategy",
+                        "displayName": "Publish Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Key Writer": {
+                        "name": "Record Key Writer",
+                        "displayName": "Record Key Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Failure Strategy": {
+                        "name": "Failure Strategy",
+                        "displayName": "Failure Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "partitioner.class": {
+                        "name": "partitioner.class",
+                        "displayName": "Partitioner Class",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Transactions Enabled": {
+                        "name": "Transactions Enabled",
+                        "displayName": "Transactions Enabled",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Message Key Field": {
+                        "name": "Message Key Field",
+                        "displayName": "Message Key Field",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "FlowFile Attribute Header Pattern": {
+                        "name": "FlowFile Attribute Header Pattern",
+                        "displayName": "FlowFile Attribute Header Pattern",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "success"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48ed-01a2-1000-20fb-31f3ce31902b",
+                "instanceIdentifier": "f91e1d45-c559-38ee-b742-299d48e9be34",
+                "name": "Reject: missing field",
+                "comments": "",
+                "position": {
+                    "x": 520.0,
+                    "y": 24.0
+                },
+                "type": "org.apache.nifi.processors.standard.UpdateRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "/reject_reason": "MISSING_FIELD",
+                    "/rejected_ts": "${now():format(\"yyyy-MM-dd'T'HH:mm:ss'Z'\", \"UTC\")}",
+                    "/reject_stream": "wait_times",
+                    "Record Writer": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Replacement Value Strategy": "literal-value"
+                },
+                "propertyDescriptors": {
+                    "/reject_reason": {
+                        "name": "/reject_reason",
+                        "displayName": "/reject_reason",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "/rejected_ts": {
+                        "name": "/rejected_ts",
+                        "displayName": "/rejected_ts",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "/reject_stream": {
+                        "name": "/reject_stream",
+                        "displayName": "/reject_stream",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Replacement Value Strategy": {
+                        "name": "Replacement Value Strategy",
+                        "displayName": "Replacement Value Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48ea-01a2-1000-ea1a-aa2333416396",
+                "instanceIdentifier": "5c79fa3d-c431-3c47-1a8f-a5ebfd88eac9",
+                "name": "Reject: bad timestamp",
+                "comments": "",
+                "position": {
+                    "x": 472.0,
+                    "y": -264.0
+                },
+                "type": "org.apache.nifi.processors.standard.UpdateRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "/reject_reason": "BAD_TIMESTAMP",
+                    "/rejected_ts": "${now():format(\"yyyy-MM-dd'T'HH:mm:ss'Z'\", \"UTC\")}",
+                    "/reject_stream": "wait_times",
+                    "Record Writer": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Replacement Value Strategy": "literal-value"
+                },
+                "propertyDescriptors": {
+                    "/reject_reason": {
+                        "name": "/reject_reason",
+                        "displayName": "/reject_reason",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "/rejected_ts": {
+                        "name": "/rejected_ts",
+                        "displayName": "/rejected_ts",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "/reject_stream": {
+                        "name": "/reject_stream",
+                        "displayName": "/reject_stream",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Replacement Value Strategy": {
+                        "name": "Replacement Value Strategy",
+                        "displayName": "Replacement Value Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48ee-01a2-1000-100b-8242130bf34e",
+                "instanceIdentifier": "979fea52-63ad-3bc0-34ae-19b6a8ea4a01",
+                "name": "Reject: bad wait",
+                "comments": "",
+                "position": {
+                    "x": 544.0,
+                    "y": 216.0
+                },
+                "type": "org.apache.nifi.processors.standard.UpdateRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "/reject_reason": "BAD_WAIT",
+                    "/rejected_ts": "${now():format(\"yyyy-MM-dd'T'HH:mm:ss'Z'\", \"UTC\")}",
+                    "/reject_stream": "wait_times",
+                    "Record Writer": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Replacement Value Strategy": "literal-value"
+                },
+                "propertyDescriptors": {
+                    "/reject_reason": {
+                        "name": "/reject_reason",
+                        "displayName": "/reject_reason",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "/rejected_ts": {
+                        "name": "/rejected_ts",
+                        "displayName": "/rejected_ts",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "/reject_stream": {
+                        "name": "/reject_stream",
+                        "displayName": "/reject_stream",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Replacement Value Strategy": {
+                        "name": "Replacement Value Strategy",
+                        "displayName": "Replacement Value Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48e6-01a2-1000-a89f-32d0a635b549",
+                "instanceIdentifier": "98f91de8-580f-3be8-7776-c3a82547dde0",
+                "name": "Reject: unknown department",
+                "comments": "",
+                "position": {
+                    "x": 472.0,
+                    "y": -448.0
+                },
+                "type": "org.apache.nifi.processors.standard.UpdateRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "/reject_reason": "UNKNOWN_DEPARTMENT",
+                    "/rejected_ts": "${now():format(\"yyyy-MM-dd'T'HH:mm:ss'Z'\", \"UTC\")}",
+                    "/reject_stream": "wait_times",
+                    "Record Writer": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Replacement Value Strategy": "literal-value"
+                },
+                "propertyDescriptors": {
+                    "/reject_reason": {
+                        "name": "/reject_reason",
+                        "displayName": "/reject_reason",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "/rejected_ts": {
+                        "name": "/rejected_ts",
+                        "displayName": "/rejected_ts",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "/reject_stream": {
+                        "name": "/reject_stream",
+                        "displayName": "/reject_stream",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Replacement Value Strategy": {
+                        "name": "Replacement Value Strategy",
+                        "displayName": "Replacement Value Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48f3-01a2-1000-690c-c50c6c26ce66",
+                "instanceIdentifier": "62091fd2-fbc0-39aa-a7d5-151dcfe4444d",
+                "name": "Normalise department",
+                "comments": "",
+                "position": {
+                    "x": -160.0,
+                    "y": -296.0
+                },
+                "type": "org.apache.nifi.processors.standard.LookupRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "Routing Strategy": "route-to-matched-unmatched",
+                    "Root Record Path": null,
+                    "Result RecordPath": null,
+                    "Lookup Service": "532f48e4-01a2-1000-36d4-a5122ccb361a",
+                    "Record Writer": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                    "Cache Size": "0",
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Record Update Strategy": "replace-existing-values",
+                    "key": "/department",
+                    "Record Result Contents": "insert-entire-record"
+                },
+                "propertyDescriptors": {
+                    "Routing Strategy": {
+                        "name": "Routing Strategy",
+                        "displayName": "Routing Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Root Record Path": {
+                        "name": "Root Record Path",
+                        "displayName": "Root Record Path",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Result RecordPath": {
+                        "name": "Result RecordPath",
+                        "displayName": "Result RecordPath",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Lookup Service": {
+                        "name": "Lookup Service",
+                        "displayName": "Lookup Service",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Cache Size": {
+                        "name": "Cache Size",
+                        "displayName": "Cache Size",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Update Strategy": {
+                        "name": "Record Update Strategy",
+                        "displayName": "Record Update Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "key": {
+                        "name": "key",
+                        "displayName": "key",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "Record Result Contents": {
+                        "name": "Record Result Contents",
+                        "displayName": "Record Result Contents",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48e8-01a2-1000-8e21-9a01e67be219",
+                "instanceIdentifier": "5e0f1954-e868-388b-252b-e250dbedf7c2",
+                "name": "Shape clean wait",
+                "comments": "",
+                "position": {
+                    "x": 480.0,
+                    "y": -664.0
+                },
+                "type": "org.apache.nifi.processors.standard.QueryRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "Include Zero Record FlowFiles": "true",
+                    "Default Decimal Scale": "0",
+                    "Record Writer": "532f48e3-01a2-1000-9ffe-b0800293b1e4",
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Default Decimal Precision": "10",
+                    "clean": "SELECT event_id, patient_id, department, REPLACE(SUBSTRING(CAST(TIMESTAMPADD(MINUTE, -CAST(REPLACE(wait_minutes_raw, ' min', '') AS INTEGER), CAST(SUBSTRING(seen_ts, 1, 19) AS TIMESTAMP)) AS VARCHAR), 1, 19), ' ', 'T') || 'Z' AS arrival_ts, SUBSTRING(seen_ts, 1, 10) || 'T' || SUBSTRING(seen_ts, 12, 8) || 'Z' AS seen_ts, CAST(REPLACE(wait_minutes_raw, ' min', '') AS INTEGER) AS wait_minutes, processed_ts FROM FLOWFILE"
+                },
+                "propertyDescriptors": {
+                    "Include Zero Record FlowFiles": {
+                        "name": "Include Zero Record FlowFiles",
+                        "displayName": "Include Zero Record FlowFiles",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Default Decimal Scale": {
+                        "name": "Default Decimal Scale",
+                        "displayName": "Default Decimal Scale",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Default Decimal Precision": {
+                        "name": "Default Decimal Precision",
+                        "displayName": "Default Decimal Precision",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "clean": {
+                        "name": "clean",
+                        "displayName": "clean",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "original",
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48f4-01a2-1000-40aa-08260701c3bd",
+                "instanceIdentifier": "4dd03021-2bd2-3b08-4a76-bf2cf17a6006",
+                "name": "Publish clean wait times",
+                "comments": "",
+                "position": {
+                    "x": -144.0,
+                    "y": -816.0
+                },
+                "type": "org.apache.nifi.kafka.processors.PublishKafka",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-kafka-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "compression.type": "none",
+                    "acks": "all",
+                    "Message Demarcator": null,
+                    "Kafka Key Attribute Encoding": "utf-8",
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Record Metadata Strategy": "FROM_PROPERTIES",
+                    "Transactional ID Prefix": null,
+                    "Header Encoding": "UTF-8",
+                    "max.request.size": "1 MB",
+                    "Topic Name": "hospital.clean.wait_times",
+                    "Kafka Key": null,
+                    "partition": null,
+                    "Kafka Connection Service": "d3f10cd6-6076-3913-b657-9f003df6b971",
+                    "Publish Strategy": "USE_VALUE",
+                    "Record Key Writer": null,
+                    "Failure Strategy": "Route to Failure",
+                    "partitioner.class": "org.apache.kafka.clients.producer.internals.DefaultPartitioner",
+                    "Record Writer": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                    "Transactions Enabled": "true",
+                    "Message Key Field": "department",
+                    "FlowFile Attribute Header Pattern": null
+                },
+                "propertyDescriptors": {
+                    "compression.type": {
+                        "name": "compression.type",
+                        "displayName": "Compression Type",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "acks": {
+                        "name": "acks",
+                        "displayName": "Delivery Guarantee",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Message Demarcator": {
+                        "name": "Message Demarcator",
+                        "displayName": "Message Demarcator",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Kafka Key Attribute Encoding": {
+                        "name": "Kafka Key Attribute Encoding",
+                        "displayName": "Kafka Key Attribute Encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Metadata Strategy": {
+                        "name": "Record Metadata Strategy",
+                        "displayName": "Record Metadata Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Transactional ID Prefix": {
+                        "name": "Transactional ID Prefix",
+                        "displayName": "Transactional ID Prefix",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Header Encoding": {
+                        "name": "Header Encoding",
+                        "displayName": "Header Encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "max.request.size": {
+                        "name": "max.request.size",
+                        "displayName": "Max Request Size",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Topic Name": {
+                        "name": "Topic Name",
+                        "displayName": "Topic Name",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Kafka Key": {
+                        "name": "Kafka Key",
+                        "displayName": "Kafka Key",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "partition": {
+                        "name": "partition",
+                        "displayName": "Partition",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Kafka Connection Service": {
+                        "name": "Kafka Connection Service",
+                        "displayName": "Kafka Connection Service",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Publish Strategy": {
+                        "name": "Publish Strategy",
+                        "displayName": "Publish Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Key Writer": {
+                        "name": "Record Key Writer",
+                        "displayName": "Record Key Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Failure Strategy": {
+                        "name": "Failure Strategy",
+                        "displayName": "Failure Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "partitioner.class": {
+                        "name": "partitioner.class",
+                        "displayName": "Partitioner Class",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Transactions Enabled": {
+                        "name": "Transactions Enabled",
+                        "displayName": "Transactions Enabled",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Message Key Field": {
+                        "name": "Message Key Field",
+                        "displayName": "Message Key Field",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "FlowFile Attribute Header Pattern": {
+                        "name": "FlowFile Attribute Header Pattern",
+                        "displayName": "FlowFile Attribute Header Pattern",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "success"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48eb-01a2-1000-e3f3-de59893e50a1",
+                "instanceIdentifier": "5a68ca8b-3e0d-3817-f42c-206eb3ddec8d",
+                "name": "Validate wait record",
+                "comments": "",
+                "position": {
+                    "x": -160.0,
+                    "y": -88.0
+                },
+                "type": "org.apache.nifi.processors.standard.QueryRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "valid": "SELECT * FROM FLOWFILE WHERE event_id IS NOT NULL AND patient_id IS NOT NULL AND TRIM(patient_id) <> '' AND COALESCE(seen_ts, '') LIKE '____-__-__ __:__:__.______' AND (CASE WHEN COALESCE(wait_minutes_raw, '') SIMILAR TO '[0-9]+( min)?' AND CHAR_LENGTH(REPLACE(wait_minutes_raw, ' min', '')) <= 4 THEN CAST(REPLACE(wait_minutes_raw, ' min', '') AS INTEGER) ELSE -1 END) BETWEEN 0 AND 1000",
+                    "missing_field": "SELECT * FROM FLOWFILE WHERE event_id IS NULL OR patient_id IS NULL OR TRIM(patient_id) = ''",
+                    "Include Zero Record FlowFiles": "true",
+                    "bad_timestamp": "SELECT * FROM FLOWFILE WHERE event_id IS NOT NULL AND patient_id IS NOT NULL AND TRIM(patient_id) <> '' AND COALESCE(seen_ts, '') NOT LIKE '____-__-__ __:__:__.______'",
+                    "Default Decimal Scale": "0",
+                    "Record Writer": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                    "bad_wait": "SELECT * FROM FLOWFILE WHERE event_id IS NOT NULL AND patient_id IS NOT NULL AND TRIM(patient_id) <> '' AND COALESCE(seen_ts, '') LIKE '____-__-__ __:__:__.______' AND (CASE WHEN COALESCE(wait_minutes_raw, '') SIMILAR TO '[0-9]+( min)?' AND CHAR_LENGTH(REPLACE(wait_minutes_raw, ' min', '')) <= 4 THEN CAST(REPLACE(wait_minutes_raw, ' min', '') AS INTEGER) ELSE -1 END) NOT BETWEEN 0 AND 1000",
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Default Decimal Precision": "10"
+                },
+                "propertyDescriptors": {
+                    "valid": {
+                        "name": "valid",
+                        "displayName": "valid",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "missing_field": {
+                        "name": "missing_field",
+                        "displayName": "missing_field",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "Include Zero Record FlowFiles": {
+                        "name": "Include Zero Record FlowFiles",
+                        "displayName": "Include Zero Record FlowFiles",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "bad_timestamp": {
+                        "name": "bad_timestamp",
+                        "displayName": "bad_timestamp",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "Default Decimal Scale": {
+                        "name": "Default Decimal Scale",
+                        "displayName": "Default Decimal Scale",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "bad_wait": {
+                        "name": "bad_wait",
+                        "displayName": "bad_wait",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Default Decimal Precision": {
+                        "name": "Default Decimal Precision",
+                        "displayName": "Default Decimal Precision",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "original",
+                    "failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48e9-01a2-1000-e51d-91756364aabe",
+                "instanceIdentifier": "5c5a5d25-b1bc-35cc-6913-2591a4a9508e",
+                "name": "Consume raw wait times",
+                "comments": "",
+                "position": {
+                    "x": -160.0,
+                    "y": 344.0
+                },
+                "type": "org.apache.nifi.kafka.processors.ConsumeKafka",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-kafka-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "Topics": "hospital.raw.wait_times",
+                    "Commit Offsets": "true",
+                    "Header Name Pattern": null,
+                    "Header Name Prefix": null,
+                    "Key Format": "byte-array",
+                    "Key Record Reader": null,
+                    "Message Demarcator": null,
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Key Attribute Encoding": "utf-8",
+                    "Max Uncommitted Size": null,
+                    "Topic Format": "names",
+                    "Header Format": "string",
+                    "Header Encoding": "UTF-8",
+                    "Max Uncommitted Time": "100 millis",
+                    "Schema Conflict Resolution": "CREATE_NEW_FLOWFILE",
+                    "Kafka Connection Service": "d3f10cd6-6076-3913-b657-9f003df6b971",
+                    "Separate By Key": "false",
+                    "Processing Strategy": "RECORD",
+                    "Record Writer": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                    "Group ID": "nifi-wait-times",
+                    "auto.offset.reset": "earliest",
+                    "Output Strategy": "USE_VALUE"
+                },
+                "propertyDescriptors": {
+                    "Topics": {
+                        "name": "Topics",
+                        "displayName": "Topics",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Commit Offsets": {
+                        "name": "Commit Offsets",
+                        "displayName": "Commit Offsets",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Header Name Pattern": {
+                        "name": "Header Name Pattern",
+                        "displayName": "Header Name Pattern",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Header Name Prefix": {
+                        "name": "Header Name Prefix",
+                        "displayName": "Header Name Prefix",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Key Format": {
+                        "name": "Key Format",
+                        "displayName": "Key Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Key Record Reader": {
+                        "name": "Key Record Reader",
+                        "displayName": "Key Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Message Demarcator": {
+                        "name": "Message Demarcator",
+                        "displayName": "Message Demarcator",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Key Attribute Encoding": {
+                        "name": "Key Attribute Encoding",
+                        "displayName": "Key Attribute Encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Max Uncommitted Size": {
+                        "name": "Max Uncommitted Size",
+                        "displayName": "Max Uncommitted Size",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Topic Format": {
+                        "name": "Topic Format",
+                        "displayName": "Topic Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Header Format": {
+                        "name": "Header Format",
+                        "displayName": "Header Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Header Encoding": {
+                        "name": "Header Encoding",
+                        "displayName": "Header Encoding",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Max Uncommitted Time": {
+                        "name": "Max Uncommitted Time",
+                        "displayName": "Max Uncommitted Time",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Conflict Resolution": {
+                        "name": "Schema Conflict Resolution",
+                        "displayName": "Schema Conflict Resolution",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Kafka Connection Service": {
+                        "name": "Kafka Connection Service",
+                        "displayName": "Kafka Connection Service",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Separate By Key": {
+                        "name": "Separate By Key",
+                        "displayName": "Separate By Key",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Processing Strategy": {
+                        "name": "Processing Strategy",
+                        "displayName": "Processing Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Group ID": {
+                        "name": "Group ID",
+                        "displayName": "Group ID",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "auto.offset.reset": {
+                        "name": "auto.offset.reset",
+                        "displayName": "Auto Offset Reset",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Output Strategy": {
+                        "name": "Output Strategy",
+                        "displayName": "Output Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "parse failure"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48ec-01a2-1000-c761-972cd87f1047",
+                "instanceIdentifier": "f232d16c-1b36-3918-1856-d47533540e91",
+                "name": "Drop duplicate events",
+                "comments": "",
+                "position": {
+                    "x": -160.0,
+                    "y": 112.0
+                },
+                "type": "org.apache.nifi.processors.standard.DeduplicateRecord",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-standard-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "Cache Identifier": null,
+                    "Cache Entry Identifier": "false",
+                    "Record Hashing Algorithm": "SHA-256",
+                    "Deduplication Strategy": "single",
+                    "Include Zero Record FlowFiles": "true",
+                    "event_id": "/event_id",
+                    "Filter Capacity Hint": "25000",
+                    "Distributed Map Cache Client": null,
+                    "Bloom Filter Certainty": "0.10",
+                    "Record Writer": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                    "Record Reader": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                    "Filter Type": "hash-set"
+                },
+                "propertyDescriptors": {
+                    "Cache Identifier": {
+                        "name": "Cache Identifier",
+                        "displayName": "Cache Identifier",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Cache Entry Identifier": {
+                        "name": "Cache Entry Identifier",
+                        "displayName": "Cache Entry Identifier",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Hashing Algorithm": {
+                        "name": "Record Hashing Algorithm",
+                        "displayName": "Record Hashing Algorithm",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Deduplication Strategy": {
+                        "name": "Deduplication Strategy",
+                        "displayName": "Deduplication Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Include Zero Record FlowFiles": {
+                        "name": "Include Zero Record FlowFiles",
+                        "displayName": "Include Zero Record FlowFiles",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "event_id": {
+                        "name": "event_id",
+                        "displayName": "event_id",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": true
+                    },
+                    "Filter Capacity Hint": {
+                        "name": "Filter Capacity Hint",
+                        "displayName": "Filter Capacity Hint",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Distributed Map Cache Client": {
+                        "name": "Distributed Map Cache Client",
+                        "displayName": "Distributed Map Cache Client",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Bloom Filter Certainty": {
+                        "name": "Bloom Filter Certainty",
+                        "displayName": "Bloom Filter Certainty",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Writer": {
+                        "name": "Record Writer",
+                        "displayName": "Record Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Record Reader": {
+                        "name": "Record Reader",
+                        "displayName": "Record Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Filter Type": {
+                        "name": "Filter Type",
+                        "displayName": "Filter Type",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "style": {},
+                "schedulingPeriod": "0 sec",
+                "schedulingStrategy": "TIMER_DRIVEN",
+                "executionNode": "ALL",
+                "penaltyDuration": "30 sec",
+                "yieldDuration": "1 sec",
+                "bulletinLevel": "WARN",
+                "runDurationMillis": 0,
+                "concurrentlySchedulableTaskCount": 1,
+                "autoTerminatedRelationships": [
+                    "original"
+                ],
+                "scheduledState": "ENABLED",
+                "retryCount": 10,
+                "retriedRelationships": [],
+                "backoffMechanism": "PENALIZE_FLOWFILE",
+                "maxBackoffPeriod": "10 mins",
+                "componentType": "PROCESSOR",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            }
+        ],
+        "inputPorts": [],
+        "outputPorts": [],
+        "connections": [
+            {
+                "identifier": "532f4900-01a2-1000-1217-3aeee57aabe0",
+                "instanceIdentifier": "9e0e6c96-db66-3f32-4332-8f9b08d12bd5",
+                "name": "",
+                "source": {
+                    "id": "532f48ee-01a2-1000-100b-8242130bf34e",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Reject: bad wait",
+                    "comments": "",
+                    "instanceIdentifier": "979fea52-63ad-3bc0-34ae-19b6a8ea4a01"
+                },
+                "destination": {
+                    "id": "532f48f6-01a2-1000-ae94-613f4547a864",
+                    "type": "FUNNEL",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Funnel",
+                    "comments": "",
+                    "instanceIdentifier": "9928366e-7374-3b4d-ebfa-cb71d9b4b243"
+                },
+                "labelIndex": 0,
+                "zIndex": 10,
+                "selectedRelationships": [
+                    "success"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f4901-01a2-1000-c37e-d8c60b4393af",
+                "instanceIdentifier": "3511004b-a563-34f6-3ac4-3a6db88d1d4b",
+                "name": "",
+                "source": {
+                    "id": "532f48e8-01a2-1000-8e21-9a01e67be219",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Shape clean wait",
+                    "comments": "",
+                    "instanceIdentifier": "5e0f1954-e868-388b-252b-e250dbedf7c2"
+                },
+                "destination": {
+                    "id": "532f48f5-01a2-1000-87f3-9e517fdd24a1",
+                    "type": "FUNNEL",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Funnel",
+                    "comments": "",
+                    "instanceIdentifier": "8d7afd46-285e-33b1-d38d-e48de748b267"
+                },
+                "labelIndex": 0,
+                "zIndex": 25,
+                "selectedRelationships": [
+                    "clean"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48fe-01a2-1000-d360-0601e8433709",
+                "instanceIdentifier": "dda26e5e-528b-3916-2246-b509dd8a0a9d",
+                "name": "",
+                "source": {
+                    "id": "532f48eb-01a2-1000-e3f3-de59893e50a1",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Validate wait record",
+                    "comments": "",
+                    "instanceIdentifier": "5a68ca8b-3e0d-3817-f42c-206eb3ddec8d"
+                },
+                "destination": {
+                    "id": "532f48ee-01a2-1000-100b-8242130bf34e",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Reject: bad wait",
+                    "comments": "",
+                    "instanceIdentifier": "979fea52-63ad-3bc0-34ae-19b6a8ea4a01"
+                },
+                "labelIndex": 0,
+                "zIndex": 7,
+                "selectedRelationships": [
+                    "bad_wait"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f4906-01a2-1000-2334-563e155a65e1",
+                "instanceIdentifier": "c22cd37f-0571-348e-a889-76101d7bf37a",
+                "name": "",
+                "source": {
+                    "id": "532f48eb-01a2-1000-e3f3-de59893e50a1",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Validate wait record",
+                    "comments": "",
+                    "instanceIdentifier": "5a68ca8b-3e0d-3817-f42c-206eb3ddec8d"
+                },
+                "destination": {
+                    "id": "532f48ea-01a2-1000-ea1a-aa2333416396",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Reject: bad timestamp",
+                    "comments": "",
+                    "instanceIdentifier": "5c79fa3d-c431-3c47-1a8f-a5ebfd88eac9"
+                },
+                "labelIndex": 0,
+                "zIndex": 6,
+                "selectedRelationships": [
+                    "bad_timestamp"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f490c-01a2-1000-0e97-8d8b978e1a59",
+                "instanceIdentifier": "6927c4ba-98d7-393b-1fa3-f82b9cb65e0c",
+                "name": "",
+                "source": {
+                    "id": "532f48ef-01a2-1000-03e1-1a13d0334f19",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Add processed timestamp",
+                    "comments": "",
+                    "instanceIdentifier": "9cfe4d43-852e-3d46-851a-10df85b47fbc"
+                },
+                "destination": {
+                    "id": "532f48e8-01a2-1000-8e21-9a01e67be219",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Shape clean wait",
+                    "comments": "",
+                    "instanceIdentifier": "5e0f1954-e868-388b-252b-e250dbedf7c2"
+                },
+                "labelIndex": 0,
+                "zIndex": 24,
+                "selectedRelationships": [
+                    "success"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f490e-01a2-1000-dcf2-b2de8240ab86",
+                "instanceIdentifier": "4d89b37b-5fda-3a46-7c4a-205b055c5dd4",
+                "name": "",
+                "source": {
+                    "id": "532f48e9-01a2-1000-e51d-91756364aabe",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Consume raw wait times",
+                    "comments": "",
+                    "instanceIdentifier": "5c5a5d25-b1bc-35cc-6913-2591a4a9508e"
+                },
+                "destination": {
+                    "id": "532f48ec-01a2-1000-c761-972cd87f1047",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Drop duplicate events",
+                    "comments": "",
+                    "instanceIdentifier": "f232d16c-1b36-3918-1856-d47533540e91"
+                },
+                "labelIndex": 0,
+                "zIndex": 26,
+                "selectedRelationships": [
+                    "success"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f4904-01a2-1000-0a87-cdeaab6dcbff",
+                "instanceIdentifier": "b0950306-2dd0-3425-b33a-3259bfce1843",
+                "name": "",
+                "source": {
+                    "id": "532f48f4-01a2-1000-40aa-08260701c3bd",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Publish clean wait times",
+                    "comments": "",
+                    "instanceIdentifier": "4dd03021-2bd2-3b08-4a76-bf2cf17a6006"
+                },
+                "destination": {
+                    "id": "532f48f4-01a2-1000-40aa-08260701c3bd",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Publish clean wait times",
+                    "comments": "",
+                    "instanceIdentifier": "4dd03021-2bd2-3b08-4a76-bf2cf17a6006"
+                },
+                "labelIndex": 0,
+                "zIndex": 28,
+                "selectedRelationships": [
+                    "failure"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [
+                    {
+                        "x": 378.1093215942383,
+                        "y": -785.098876953125
+                    },
+                    {
+                        "x": 327.1093215942383,
+                        "y": -720.098876953125
+                    }
+                ],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48f8-01a2-1000-37b8-f5357153e2ba",
+                "instanceIdentifier": "8628e19c-7b3c-3097-f7c5-cac590aa56a9",
+                "name": "",
+                "source": {
+                    "id": "532f48f6-01a2-1000-ae94-613f4547a864",
+                    "type": "FUNNEL",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Funnel",
+                    "comments": "",
+                    "instanceIdentifier": "9928366e-7374-3b4d-ebfa-cb71d9b4b243"
+                },
+                "destination": {
+                    "id": "532f48f1-01a2-1000-0849-faa3e9ab1bce",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Publish rejected records",
+                    "comments": "",
+                    "instanceIdentifier": "bc854891-02f4-3767-f99e-7f2bd511b170"
+                },
+                "labelIndex": 0,
+                "zIndex": 29,
+                "selectedRelationships": [
+                    ""
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f4905-01a2-1000-b526-ad511f3372ce",
+                "instanceIdentifier": "06107d2f-0c84-3f44-243c-f9eb75d80e65",
+                "name": "",
+                "source": {
+                    "id": "532f48eb-01a2-1000-e3f3-de59893e50a1",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Validate wait record",
+                    "comments": "",
+                    "instanceIdentifier": "5a68ca8b-3e0d-3817-f42c-206eb3ddec8d"
+                },
+                "destination": {
+                    "id": "532f48ed-01a2-1000-20fb-31f3ce31902b",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Reject: missing field",
+                    "comments": "",
+                    "instanceIdentifier": "f91e1d45-c559-38ee-b742-299d48e9be34"
+                },
+                "labelIndex": 0,
+                "zIndex": 5,
+                "selectedRelationships": [
+                    "missing_field"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f4902-01a2-1000-0850-695f67f11b5a",
+                "instanceIdentifier": "279c0e3b-188a-3837-abd7-1dbf247a1de7",
+                "name": "",
+                "source": {
+                    "id": "532f48e6-01a2-1000-a89f-32d0a635b549",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Reject: unknown department",
+                    "comments": "",
+                    "instanceIdentifier": "98f91de8-580f-3be8-7776-c3a82547dde0"
+                },
+                "destination": {
+                    "id": "532f48f6-01a2-1000-ae94-613f4547a864",
+                    "type": "FUNNEL",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Funnel",
+                    "comments": "",
+                    "instanceIdentifier": "9928366e-7374-3b4d-ebfa-cb71d9b4b243"
+                },
+                "labelIndex": 0,
+                "zIndex": 18,
+                "selectedRelationships": [
+                    "success"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f490b-01a2-1000-1c3c-17258182ae89",
+                "instanceIdentifier": "9d816928-2352-3b25-abdd-119b1038691d",
+                "name": "",
+                "source": {
+                    "id": "532f48ec-01a2-1000-c761-972cd87f1047",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Drop duplicate events",
+                    "comments": "",
+                    "instanceIdentifier": "f232d16c-1b36-3918-1856-d47533540e91"
+                },
+                "destination": {
+                    "id": "532f48f7-01a2-1000-aaca-76f48d17ed90",
+                    "type": "FUNNEL",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Funnel",
+                    "comments": "",
+                    "instanceIdentifier": "05b200c6-01e2-345a-9939-b3d4ad6c459e"
+                },
+                "labelIndex": 0,
+                "zIndex": 13,
+                "selectedRelationships": [
+                    "duplicate"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48ff-01a2-1000-88ee-a1734d200e47",
+                "instanceIdentifier": "22709c32-46f2-3746-cc9d-b454aeaf4005",
+                "name": "",
+                "source": {
+                    "id": "532f48f1-01a2-1000-0849-faa3e9ab1bce",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Publish rejected records",
+                    "comments": "",
+                    "instanceIdentifier": "bc854891-02f4-3767-f99e-7f2bd511b170"
+                },
+                "destination": {
+                    "id": "532f48f1-01a2-1000-0849-faa3e9ab1bce",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Publish rejected records",
+                    "comments": "",
+                    "instanceIdentifier": "bc854891-02f4-3767-f99e-7f2bd511b170"
+                },
+                "labelIndex": 0,
+                "zIndex": 30,
+                "selectedRelationships": [
+                    "failure"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [
+                    {
+                        "x": 1715.29638671875,
+                        "y": -501.056884765625
+                    },
+                    {
+                        "x": 1715.29638671875,
+                        "y": -451.056884765625
+                    }
+                ],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48f9-01a2-1000-71ea-17ec42e1fd98",
+                "instanceIdentifier": "6ff68203-1933-3390-f66b-cd5bcac69d45",
+                "name": "",
+                "source": {
+                    "id": "532f48f3-01a2-1000-690c-c50c6c26ce66",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Normalise department",
+                    "comments": "",
+                    "instanceIdentifier": "62091fd2-fbc0-39aa-a7d5-151dcfe4444d"
+                },
+                "destination": {
+                    "id": "532f48e6-01a2-1000-a89f-32d0a635b549",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Reject: unknown department",
+                    "comments": "",
+                    "instanceIdentifier": "98f91de8-580f-3be8-7776-c3a82547dde0"
+                },
+                "labelIndex": 0,
+                "zIndex": 17,
+                "selectedRelationships": [
+                    "unmatched"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48fc-01a2-1000-0660-fa330ac2466d",
+                "instanceIdentifier": "cd4650b5-5cd3-34c4-b7de-262a5902fda5",
+                "name": "",
+                "source": {
+                    "id": "532f48ec-01a2-1000-c761-972cd87f1047",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Drop duplicate events",
+                    "comments": "",
+                    "instanceIdentifier": "f232d16c-1b36-3918-1856-d47533540e91"
+                },
+                "destination": {
+                    "id": "532f48f6-01a2-1000-ae94-613f4547a864",
+                    "type": "FUNNEL",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Funnel",
+                    "comments": "",
+                    "instanceIdentifier": "9928366e-7374-3b4d-ebfa-cb71d9b4b243"
+                },
+                "labelIndex": 0,
+                "zIndex": 14,
+                "selectedRelationships": [
+                    "failure"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f4908-01a2-1000-8ee2-22350ca771f0",
+                "instanceIdentifier": "d63e6ebd-e21a-3381-9d6b-aef313d31304",
+                "name": "",
+                "source": {
+                    "id": "532f48ea-01a2-1000-ea1a-aa2333416396",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Reject: bad timestamp",
+                    "comments": "",
+                    "instanceIdentifier": "5c79fa3d-c431-3c47-1a8f-a5ebfd88eac9"
+                },
+                "destination": {
+                    "id": "532f48f6-01a2-1000-ae94-613f4547a864",
+                    "type": "FUNNEL",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Funnel",
+                    "comments": "",
+                    "instanceIdentifier": "9928366e-7374-3b4d-ebfa-cb71d9b4b243"
+                },
+                "labelIndex": 0,
+                "zIndex": 9,
+                "selectedRelationships": [
+                    "success"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "535edfc8-206f-37b1-bb12-f997041d66b5",
+                "instanceIdentifier": "53305558-01a2-1000-fc1d-b736f32454ec",
+                "name": "",
+                "source": {
+                    "id": "532f48f3-01a2-1000-690c-c50c6c26ce66",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Normalise department",
+                    "comments": "",
+                    "instanceIdentifier": "62091fd2-fbc0-39aa-a7d5-151dcfe4444d"
+                },
+                "destination": {
+                    "id": "532f48ef-01a2-1000-03e1-1a13d0334f19",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Add processed timestamp",
+                    "comments": "",
+                    "instanceIdentifier": "9cfe4d43-852e-3d46-851a-10df85b47fbc"
+                },
+                "labelIndex": 1,
+                "zIndex": 0,
+                "selectedRelationships": [
+                    "matched"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48fd-01a2-1000-2168-8b5577547679",
+                "instanceIdentifier": "b07bcc05-f5af-34bf-b714-da0f3bbdc12b",
+                "name": "",
+                "source": {
+                    "id": "532f48eb-01a2-1000-e3f3-de59893e50a1",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Validate wait record",
+                    "comments": "",
+                    "instanceIdentifier": "5a68ca8b-3e0d-3817-f42c-206eb3ddec8d"
+                },
+                "destination": {
+                    "id": "532f48f3-01a2-1000-690c-c50c6c26ce66",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Normalise department",
+                    "comments": "",
+                    "instanceIdentifier": "62091fd2-fbc0-39aa-a7d5-151dcfe4444d"
+                },
+                "labelIndex": 0,
+                "zIndex": 15,
+                "selectedRelationships": [
+                    "valid"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48fa-01a2-1000-1be8-147534fa6476",
+                "instanceIdentifier": "c7b2e4a5-5fce-3074-3248-382b63e98c52",
+                "name": "",
+                "source": {
+                    "id": "532f48ec-01a2-1000-c761-972cd87f1047",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Drop duplicate events",
+                    "comments": "",
+                    "instanceIdentifier": "f232d16c-1b36-3918-1856-d47533540e91"
+                },
+                "destination": {
+                    "id": "532f48eb-01a2-1000-e3f3-de59893e50a1",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Validate wait record",
+                    "comments": "",
+                    "instanceIdentifier": "5a68ca8b-3e0d-3817-f42c-206eb3ddec8d"
+                },
+                "labelIndex": 0,
+                "zIndex": 12,
+                "selectedRelationships": [
+                    "non-duplicate"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f4909-01a2-1000-9e44-1559508e5f24",
+                "instanceIdentifier": "acd04cc2-1037-3e25-e5a0-3140fc997e72",
+                "name": "",
+                "source": {
+                    "id": "532f48ed-01a2-1000-20fb-31f3ce31902b",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Reject: missing field",
+                    "comments": "",
+                    "instanceIdentifier": "f91e1d45-c559-38ee-b742-299d48e9be34"
+                },
+                "destination": {
+                    "id": "532f48f6-01a2-1000-ae94-613f4547a864",
+                    "type": "FUNNEL",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Funnel",
+                    "comments": "",
+                    "instanceIdentifier": "9928366e-7374-3b4d-ebfa-cb71d9b4b243"
+                },
+                "labelIndex": 0,
+                "zIndex": 8,
+                "selectedRelationships": [
+                    "success"
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f490d-01a2-1000-01df-de101747ae10",
+                "instanceIdentifier": "6cf26b60-7edc-39d4-725d-512c498739cc",
+                "name": "",
+                "source": {
+                    "id": "532f48f5-01a2-1000-87f3-9e517fdd24a1",
+                    "type": "FUNNEL",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Funnel",
+                    "comments": "",
+                    "instanceIdentifier": "8d7afd46-285e-33b1-d38d-e48de748b267"
+                },
+                "destination": {
+                    "id": "532f48f4-01a2-1000-40aa-08260701c3bd",
+                    "type": "PROCESSOR",
+                    "groupId": "532f48e0-01a2-1000-0249-b5f9cef761f6",
+                    "name": "Publish clean wait times",
+                    "comments": "",
+                    "instanceIdentifier": "4dd03021-2bd2-3b08-4a76-bf2cf17a6006"
+                },
+                "labelIndex": 0,
+                "zIndex": 27,
+                "selectedRelationships": [
+                    ""
+                ],
+                "backPressureObjectThreshold": 10000,
+                "backPressureDataSizeThreshold": "1 GB",
+                "flowFileExpiration": "0 sec",
+                "prioritizers": [],
+                "bends": [],
+                "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+                "partitioningAttribute": "",
+                "loadBalanceCompression": "DO_NOT_COMPRESS",
+                "componentType": "CONNECTION",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            }
+        ],
+        "labels": [],
+        "funnels": [
+            {
+                "identifier": "532f48f6-01a2-1000-ae94-613f4547a864",
+                "instanceIdentifier": "9928366e-7374-3b4d-ebfa-cb71d9b4b243",
+                "position": {
+                    "x": 1384.0,
+                    "y": -288.0
+                },
+                "componentType": "FUNNEL",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48f5-01a2-1000-87f3-9e517fdd24a1",
+                "instanceIdentifier": "8d7afd46-285e-33b1-d38d-e48de748b267",
+                "position": {
+                    "x": -8.0,
+                    "y": -624.0
+                },
+                "componentType": "FUNNEL",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48f7-01a2-1000-aaca-76f48d17ed90",
+                "instanceIdentifier": "05b200c6-01e2-345a-9939-b3d4ad6c459e",
+                "position": {
+                    "x": -512.0,
+                    "y": 144.0
+                },
+                "componentType": "FUNNEL",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            }
+        ],
+        "controllerServices": [
+            {
+                "identifier": "d3f10cd6-6076-3913-b657-9f003df6b971",
+                "instanceIdentifier": "52ea5f3a-01a2-1000-3d52-9eb43f6e6d0f",
+                "name": "Kafka Connection",
+                "comments": "",
+                "type": "org.apache.nifi.kafka.service.Kafka3ConnectionService",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-kafka-3-service-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "ack.wait.time": "5 sec",
+                    "sasl.username": null,
+                    "max.poll.records": "10000",
+                    "Max Partition Fetch Size": "1 MB",
+                    "bootstrap.servers": "localhost:9092",
+                    "sasl.kerberos.service.name": null,
+                    "security.protocol": "PLAINTEXT",
+                    "SSL Context Service": null,
+                    "sasl.mechanism": "GSSAPI",
+                    "isolation.level": "read_committed",
+                    "oauth2-access-token-provider-service": null,
+                    "max.block.ms": "5 sec",
+                    "kerberos-user-service": null,
+                    "Max Fetch Size": "50 MB",
+                    "default.api.timeout.ms": "60 sec"
+                },
+                "propertyDescriptors": {
+                    "ack.wait.time": {
+                        "name": "ack.wait.time",
+                        "displayName": "Acknowledgment Wait Time",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "sasl.username": {
+                        "name": "sasl.username",
+                        "displayName": "SASL Username",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "max.poll.records": {
+                        "name": "max.poll.records",
+                        "displayName": "Max Poll Records",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Max Partition Fetch Size": {
+                        "name": "Max Partition Fetch Size",
+                        "displayName": "Max Partition Fetch Size",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "bootstrap.servers": {
+                        "name": "bootstrap.servers",
+                        "displayName": "Bootstrap Servers",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "sasl.kerberos.service.name": {
+                        "name": "sasl.kerberos.service.name",
+                        "displayName": "Kerberos Service Name",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "security.protocol": {
+                        "name": "security.protocol",
+                        "displayName": "Security Protocol",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "SSL Context Service": {
+                        "name": "SSL Context Service",
+                        "displayName": "SSL Context Service",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "sasl.mechanism": {
+                        "name": "sasl.mechanism",
+                        "displayName": "SASL Mechanism",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "isolation.level": {
+                        "name": "isolation.level",
+                        "displayName": "Transaction Isolation Level",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "oauth2-access-token-provider-service": {
+                        "name": "oauth2-access-token-provider-service",
+                        "displayName": "OAuth2 Access Token Provider Service",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "max.block.ms": {
+                        "name": "max.block.ms",
+                        "displayName": "Max Metadata Wait Time",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "kerberos-user-service": {
+                        "name": "kerberos-user-service",
+                        "displayName": "Kerberos User Service",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "sasl.password": {
+                        "name": "sasl.password",
+                        "displayName": "SASL Password",
+                        "identifiesControllerService": false,
+                        "sensitive": true,
+                        "dynamic": false
+                    },
+                    "Max Fetch Size": {
+                        "name": "Max Fetch Size",
+                        "displayName": "Max Fetch Size",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "default.api.timeout.ms": {
+                        "name": "default.api.timeout.ms",
+                        "displayName": "Client Timeout",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "controllerServiceApis": [
+                    {
+                        "type": "org.apache.nifi.kafka.service.api.KafkaConnectionService",
+                        "bundle": {
+                            "group": "org.apache.nifi",
+                            "artifact": "nifi-kafka-service-api-nar",
+                            "version": "2.13.0"
+                        }
+                    }
+                ],
+                "scheduledState": "DISABLED",
+                "bulletinLevel": "WARN",
+                "componentType": "CONTROLLER_SERVICE",
+                "groupIdentifier": "c0f19dbc-f431-3f92-60e6-c72ba36b10ae"
+            },
+            {
+                "identifier": "532f48e3-01a2-1000-9ffe-b0800293b1e4",
+                "instanceIdentifier": "c2ebf879-542a-3eac-2f23-4a500140e78b",
+                "name": "Clean Wait Times Writer",
+                "comments": "",
+                "type": "org.apache.nifi.json.JsonRecordSetWriter",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-record-serialization-services-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "Schema Branch": null,
+                    "Schema Reference Reader": null,
+                    "Schema Text": "{\"type\":\"record\",\"name\":\"clean_wait_times\",\"fields\":[{\"name\":\"event_id\",\"type\":\"string\"},{\"name\":\"patient_id\",\"type\":\"string\"},{\"name\":\"department\",\"type\":\"string\"},{\"name\":\"arrival_ts\",\"type\":\"string\"},{\"name\":\"seen_ts\",\"type\":\"string\"},{\"name\":\"wait_minutes\",\"type\":\"int\"},{\"name\":\"processed_ts\",\"type\":\"string\"}]}",
+                    "Allow Scientific Notation": "false",
+                    "Compression Level": "1",
+                    "Output Grouping": "output-oneline",
+                    "Schema Registry": null,
+                    "Schema Access Strategy": "schema-text-property",
+                    "Schema Name": "${schema.name}",
+                    "Timestamp Format": null,
+                    "Date Format": null,
+                    "Pretty Print JSON": "false",
+                    "Suppress Null Values": "never-suppress",
+                    "Schema Write Strategy": "no-schema",
+                    "Serialized JSON Input Handling": "ENABLED",
+                    "Compression Format": "none",
+                    "Schema Cache": null,
+                    "Schema Version": null,
+                    "Time Format": null,
+                    "Timestamp Representation": "AUTO",
+                    "Schema Reference Writer": null
+                },
+                "propertyDescriptors": {
+                    "Schema Branch": {
+                        "name": "Schema Branch",
+                        "displayName": "Schema Branch",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Reference Reader": {
+                        "name": "Schema Reference Reader",
+                        "displayName": "Schema Reference Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Text": {
+                        "name": "Schema Text",
+                        "displayName": "Schema Text",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Allow Scientific Notation": {
+                        "name": "Allow Scientific Notation",
+                        "displayName": "Allow Scientific Notation",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Compression Level": {
+                        "name": "Compression Level",
+                        "displayName": "Compression Level",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Output Grouping": {
+                        "name": "Output Grouping",
+                        "displayName": "Output Grouping",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Registry": {
+                        "name": "Schema Registry",
+                        "displayName": "Schema Registry",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Access Strategy": {
+                        "name": "Schema Access Strategy",
+                        "displayName": "Schema Access Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Name": {
+                        "name": "Schema Name",
+                        "displayName": "Schema Name",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Timestamp Format": {
+                        "name": "Timestamp Format",
+                        "displayName": "Timestamp Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Date Format": {
+                        "name": "Date Format",
+                        "displayName": "Date Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Pretty Print JSON": {
+                        "name": "Pretty Print JSON",
+                        "displayName": "Pretty Print JSON",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Suppress Null Values": {
+                        "name": "Suppress Null Values",
+                        "displayName": "Suppress Null Values",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Write Strategy": {
+                        "name": "Schema Write Strategy",
+                        "displayName": "Schema Write Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Serialized JSON Input Handling": {
+                        "name": "Serialized JSON Input Handling",
+                        "displayName": "Serialized JSON Input Handling",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Compression Format": {
+                        "name": "Compression Format",
+                        "displayName": "Compression Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Cache": {
+                        "name": "Schema Cache",
+                        "displayName": "Schema Cache",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Version": {
+                        "name": "Schema Version",
+                        "displayName": "Schema Version",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Time Format": {
+                        "name": "Time Format",
+                        "displayName": "Time Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Timestamp Representation": {
+                        "name": "Timestamp Representation",
+                        "displayName": "Timestamp Representation",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Reference Writer": {
+                        "name": "Schema Reference Writer",
+                        "displayName": "Schema Reference Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "controllerServiceApis": [
+                    {
+                        "type": "org.apache.nifi.serialization.RecordSetWriterFactory",
+                        "bundle": {
+                            "group": "org.apache.nifi",
+                            "artifact": "nifi-standard-services-api-nar",
+                            "version": "2.13.0"
+                        }
+                    }
+                ],
+                "scheduledState": "DISABLED",
+                "bulletinLevel": "WARN",
+                "componentType": "CONTROLLER_SERVICE",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48e4-01a2-1000-36d4-a5122ccb361a",
+                "instanceIdentifier": "5efb815f-72c0-3de4-c6c5-b1636a2ae69e",
+                "name": "Department Lookup",
+                "comments": "",
+                "type": "org.apache.nifi.lookup.SimpleCsvFileLookupService",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-lookup-services-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "Escape Character": "\\",
+                    "Lookup Value Column": "department",
+                    "Ignore Duplicates": "true",
+                    "Trim Fields": "true",
+                    "CSV Format": "default",
+                    "Quote Character": "\"",
+                    "Comment Marker": null,
+                    "Lookup Key Column": "raw_department",
+                    "Value Separator": ",",
+                    "Character Set": "UTF-8",
+                    "Quote Mode": "MINIMAL",
+                    "CSV File": "C:\\Users\\yousi\\OneDrive\\Documents\\Visual Studio 2022\\Projects\\big-data-hospital-system\\nifi\\lookup\\department_map.csv"
+                },
+                "propertyDescriptors": {
+                    "Escape Character": {
+                        "name": "Escape Character",
+                        "displayName": "Escape Character",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Lookup Value Column": {
+                        "name": "Lookup Value Column",
+                        "displayName": "Lookup Value Column",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Ignore Duplicates": {
+                        "name": "Ignore Duplicates",
+                        "displayName": "Ignore Duplicates",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Trim Fields": {
+                        "name": "Trim Fields",
+                        "displayName": "Trim Fields",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "CSV Format": {
+                        "name": "CSV Format",
+                        "displayName": "CSV Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Quote Character": {
+                        "name": "Quote Character",
+                        "displayName": "Quote Character",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Comment Marker": {
+                        "name": "Comment Marker",
+                        "displayName": "Comment Marker",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Lookup Key Column": {
+                        "name": "Lookup Key Column",
+                        "displayName": "Lookup Key Column",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Value Separator": {
+                        "name": "Value Separator",
+                        "displayName": "Value Separator",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Character Set": {
+                        "name": "Character Set",
+                        "displayName": "Character Set",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Quote Mode": {
+                        "name": "Quote Mode",
+                        "displayName": "Quote Mode",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "CSV File": {
+                        "name": "CSV File",
+                        "displayName": "CSV File",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false,
+                        "resourceDefinition": {
+                            "cardinality": "SINGLE",
+                            "resourceTypes": [
+                                "FILE"
+                            ]
+                        }
+                    }
+                },
+                "controllerServiceApis": [
+                    {
+                        "type": "org.apache.nifi.lookup.LookupService",
+                        "bundle": {
+                            "group": "org.apache.nifi",
+                            "artifact": "nifi-standard-services-api-nar",
+                            "version": "2.13.0"
+                        }
+                    },
+                    {
+                        "type": "org.apache.nifi.lookup.StringLookupService",
+                        "bundle": {
+                            "group": "org.apache.nifi",
+                            "artifact": "nifi-standard-services-api-nar",
+                            "version": "2.13.0"
+                        }
+                    }
+                ],
+                "scheduledState": "DISABLED",
+                "bulletinLevel": "WARN",
+                "componentType": "CONTROLLER_SERVICE",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48e5-01a2-1000-37b5-3cb5d4bcfcb6",
+                "instanceIdentifier": "74270f8c-cc60-3393-5c38-385d378502e7",
+                "name": "JSON Reader",
+                "comments": "",
+                "type": "org.apache.nifi.json.JsonTreeReader",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-record-serialization-services-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "Schema Branch": null,
+                    "Schema Reference Reader": null,
+                    "Schema Text": "${avro.schema}",
+                    "Starting Field Name": null,
+                    "Max String Length": "20 MB",
+                    "Schema Inference Cache": null,
+                    "Starting Field Strategy": "ROOT_NODE",
+                    "Schema Registry": null,
+                    "Schema Access Strategy": "infer-schema",
+                    "Schema Name": "${schema.name}",
+                    "Timestamp Format": null,
+                    "Date Format": null,
+                    "Schema Application Strategy": "SELECTED_PART",
+                    "Schema Version": null,
+                    "Time Format": null,
+                    "Parsing Strategy": "STANDARD"
+                },
+                "propertyDescriptors": {
+                    "Schema Branch": {
+                        "name": "Schema Branch",
+                        "displayName": "Schema Branch",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Reference Reader": {
+                        "name": "Schema Reference Reader",
+                        "displayName": "Schema Reference Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Text": {
+                        "name": "Schema Text",
+                        "displayName": "Schema Text",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Starting Field Name": {
+                        "name": "Starting Field Name",
+                        "displayName": "Starting Field Name",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Max String Length": {
+                        "name": "Max String Length",
+                        "displayName": "Max String Length",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Inference Cache": {
+                        "name": "Schema Inference Cache",
+                        "displayName": "Schema Inference Cache",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Starting Field Strategy": {
+                        "name": "Starting Field Strategy",
+                        "displayName": "Starting Field Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Registry": {
+                        "name": "Schema Registry",
+                        "displayName": "Schema Registry",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Access Strategy": {
+                        "name": "Schema Access Strategy",
+                        "displayName": "Schema Access Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Name": {
+                        "name": "Schema Name",
+                        "displayName": "Schema Name",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Timestamp Format": {
+                        "name": "Timestamp Format",
+                        "displayName": "Timestamp Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Date Format": {
+                        "name": "Date Format",
+                        "displayName": "Date Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Application Strategy": {
+                        "name": "Schema Application Strategy",
+                        "displayName": "Schema Application Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Version": {
+                        "name": "Schema Version",
+                        "displayName": "Schema Version",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Time Format": {
+                        "name": "Time Format",
+                        "displayName": "Time Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Parsing Strategy": {
+                        "name": "Parsing Strategy",
+                        "displayName": "Parsing Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "controllerServiceApis": [
+                    {
+                        "type": "org.apache.nifi.serialization.RecordReaderFactory",
+                        "bundle": {
+                            "group": "org.apache.nifi",
+                            "artifact": "nifi-standard-services-api-nar",
+                            "version": "2.13.0"
+                        }
+                    }
+                ],
+                "scheduledState": "DISABLED",
+                "bulletinLevel": "WARN",
+                "componentType": "CONTROLLER_SERVICE",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            },
+            {
+                "identifier": "532f48e2-01a2-1000-8393-b7dd6749d638",
+                "instanceIdentifier": "dfaec5f6-6748-3902-af67-f7efe7f15af4",
+                "name": "JSON Writer",
+                "comments": "",
+                "type": "org.apache.nifi.json.JsonRecordSetWriter",
+                "bundle": {
+                    "group": "org.apache.nifi",
+                    "artifact": "nifi-record-serialization-services-nar",
+                    "version": "2.13.0"
+                },
+                "properties": {
+                    "Schema Branch": null,
+                    "Schema Reference Reader": null,
+                    "Schema Text": "${avro.schema}",
+                    "Allow Scientific Notation": "false",
+                    "Compression Level": "1",
+                    "Output Grouping": "output-oneline",
+                    "Schema Registry": null,
+                    "Schema Access Strategy": "inherit-record-schema",
+                    "Schema Name": "${schema.name}",
+                    "Timestamp Format": null,
+                    "Date Format": null,
+                    "Pretty Print JSON": "false",
+                    "Suppress Null Values": "never-suppress",
+                    "Schema Write Strategy": "no-schema",
+                    "Serialized JSON Input Handling": "ENABLED",
+                    "Compression Format": "none",
+                    "Schema Cache": null,
+                    "Schema Version": null,
+                    "Time Format": null,
+                    "Timestamp Representation": "AUTO",
+                    "Schema Reference Writer": null
+                },
+                "propertyDescriptors": {
+                    "Schema Branch": {
+                        "name": "Schema Branch",
+                        "displayName": "Schema Branch",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Reference Reader": {
+                        "name": "Schema Reference Reader",
+                        "displayName": "Schema Reference Reader",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Text": {
+                        "name": "Schema Text",
+                        "displayName": "Schema Text",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Allow Scientific Notation": {
+                        "name": "Allow Scientific Notation",
+                        "displayName": "Allow Scientific Notation",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Compression Level": {
+                        "name": "Compression Level",
+                        "displayName": "Compression Level",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Output Grouping": {
+                        "name": "Output Grouping",
+                        "displayName": "Output Grouping",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Registry": {
+                        "name": "Schema Registry",
+                        "displayName": "Schema Registry",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Access Strategy": {
+                        "name": "Schema Access Strategy",
+                        "displayName": "Schema Access Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Name": {
+                        "name": "Schema Name",
+                        "displayName": "Schema Name",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Timestamp Format": {
+                        "name": "Timestamp Format",
+                        "displayName": "Timestamp Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Date Format": {
+                        "name": "Date Format",
+                        "displayName": "Date Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Pretty Print JSON": {
+                        "name": "Pretty Print JSON",
+                        "displayName": "Pretty Print JSON",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Suppress Null Values": {
+                        "name": "Suppress Null Values",
+                        "displayName": "Suppress Null Values",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Write Strategy": {
+                        "name": "Schema Write Strategy",
+                        "displayName": "Schema Write Strategy",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Serialized JSON Input Handling": {
+                        "name": "Serialized JSON Input Handling",
+                        "displayName": "Serialized JSON Input Handling",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Compression Format": {
+                        "name": "Compression Format",
+                        "displayName": "Compression Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Cache": {
+                        "name": "Schema Cache",
+                        "displayName": "Schema Cache",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Version": {
+                        "name": "Schema Version",
+                        "displayName": "Schema Version",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Time Format": {
+                        "name": "Time Format",
+                        "displayName": "Time Format",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Timestamp Representation": {
+                        "name": "Timestamp Representation",
+                        "displayName": "Timestamp Representation",
+                        "identifiesControllerService": false,
+                        "sensitive": false,
+                        "dynamic": false
+                    },
+                    "Schema Reference Writer": {
+                        "name": "Schema Reference Writer",
+                        "displayName": "Schema Reference Writer",
+                        "identifiesControllerService": true,
+                        "sensitive": false,
+                        "dynamic": false
+                    }
+                },
+                "controllerServiceApis": [
+                    {
+                        "type": "org.apache.nifi.serialization.RecordSetWriterFactory",
+                        "bundle": {
+                            "group": "org.apache.nifi",
+                            "artifact": "nifi-standard-services-api-nar",
+                            "version": "2.13.0"
+                        }
+                    }
+                ],
+                "scheduledState": "DISABLED",
+                "bulletinLevel": "WARN",
+                "componentType": "CONTROLLER_SERVICE",
+                "groupIdentifier": "532f48e0-01a2-1000-0249-b5f9cef761f6"
+            }
+        ],
+        "defaultFlowFileExpiration": "0 sec",
+        "defaultBackPressureObjectThreshold": 10000,
+        "defaultBackPressureDataSizeThreshold": "1 GB",
+        "scheduledState": "ENABLED",
+        "executionEngine": "INHERITED",
+        "maxConcurrentTasks": 1,
+        "statelessFlowTimeout": "1 min",
+        "componentType": "PROCESS_GROUP",
+        "flowFileConcurrency": "UNBOUNDED",
+        "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE"
+    },
+    "externalControllerServices": {},
+    "parameterContexts": {},
+    "flowEncodingVersion": "1.0",
+    "parameterProviders": {},
+    "latest": false
+}

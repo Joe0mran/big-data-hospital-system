@@ -4,6 +4,7 @@ import pytest
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
+from spark import run_job_b
 from spark.job_b_patterns import (
     PATIENT_FLOW_SCHEMA,
     flow_by_hour_stream,
@@ -159,3 +160,45 @@ def test_flow_by_hour_counts(spark, tmp_path):
         (2, 23, "ICU"): (0, 2),
         (1, 23, "CARDIOLOGY"): (1, 0),
     }
+
+
+def test_wait_alerts_only_for_closed_windows(spark, tmp_path, monkeypatch):
+    # ICU starts at 300 minutes but its window average ends at 155, so it
+    # must not alert. EMERGENCY really is above the limit.
+    written = []
+    monkeypatch.setattr(
+        run_job_b, "write_upsert",
+        lambda df, table, keys: written.extend(df.collect()),
+    )
+    folder = tmp_path / "waits"
+    folder.mkdir()
+    waits = parse_wait_times(
+        spark.readStream.schema(WAIT_TIMES_SCHEMA).json(str(folder))
+    )
+    query = run_job_b.start_query(
+        wait_alerts_stream(wait_stats_stream(waits)),
+        run_job_b.QUERY_WAIT_ALERTS, "alerts",
+        ["alert_ts", "department", "alert_type"],
+        {"checkpoint_dir": str(tmp_path / "checkpoints"), "trigger_seconds": 1},
+    )
+
+    def send(number, day, hour, department, wait):
+        ts = f"2026-04-{day}T{hour:02d}:00:00Z"
+        (folder / f"{number}.json").write_text(json.dumps({
+            "event_id": f"e{number}", "patient_id": f"P{number}",
+            "department": department, "arrival_ts": ts, "seen_ts": ts,
+            "wait_minutes": wait, "processed_ts": ts,
+        }), encoding="utf-8")
+        query.processAllAvailable()
+
+    try:
+        send(1, 26, 1, "ICU", 300)
+        send(2, 26, 1, "EMERGENCY", 300)
+        send(3, 26, 2, "ICU", 10)
+        # Two much later events move the watermark and close the windows.
+        send(4, 28, 1, "CARDIOLOGY", 10)
+        send(5, 28, 2, "CARDIOLOGY", 10)
+    finally:
+        query.stop()
+
+    assert {row.department for row in written} == {"EMERGENCY"}

@@ -58,6 +58,8 @@ def build_spark(app_name: str) -> SparkSession:
         .master(spark_cfg["master"])
         .appName(app_name)
         .config("spark.jars.packages", packages)
+        # JDBC writes timestamps in Java's time zone; the contract wants UTC.
+        .config("spark.driver.extraJavaOptions", "-Duser.timezone=UTC")
         .config(
             "spark.sql.shuffle.partitions",
             str(spark_cfg["shuffle_partitions"]),
