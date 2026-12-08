@@ -198,3 +198,37 @@ def write_upsert(df, table, keys):
         build_merge_sql(table, columns, keys, staging=staging),
         f"DROP TABLE dbo.{staging};",
     ])
+
+
+def delete_rows(df, table, keys):
+    """Delete rows matching df's key columns (same staging pattern).
+
+    Used to remove a long-wait alert whose window average later fell
+    back under the limit, so update-mode alerts end up exact.
+    """
+    if table not in TABLE_COLUMNS or not keys or \
+            any(k not in TABLE_COLUMNS[table] for k in keys) or \
+            list(df.columns) != list(keys):
+        raise ValueError(f"Bad delete for {table}: keys {keys}, "
+                         f"columns {df.columns}")
+    if df.isEmpty():
+        return
+    batch = df.dropDuplicates(keys).select(*keys)
+    staging = staging_table(table, uuid.uuid4().hex[:8])
+    url, properties = jdbc_settings()
+    (
+        batch.write.format("jdbc")
+        .option("url", url)
+        .option("dbtable", f"dbo.{staging}")
+        .option("user", properties["user"])
+        .option("password", properties["password"])
+        .option("driver", properties["driver"])
+        .mode("append")
+        .save()
+    )
+    on_clause = " AND ".join(f"target.{k} = source.{k}" for k in keys)
+    _run_sql(df.sparkSession, [
+        f"MERGE dbo.{table} AS target USING dbo.{staging} AS source "
+        f"ON {on_clause} WHEN MATCHED THEN DELETE;",
+        f"DROP TABLE dbo.{staging};",
+    ])

@@ -36,35 +36,54 @@ ALERT_SCHEMA = StructType([
 
 
 class _OccupancyAlertProcessor(StatefulProcessor):
-    """Remember each department's last status; alert when it changes to a bad one."""
+    """Per-event occupancy state; alert on crossing into WARNING/CRITICAL.
+
+    Checking only the micro-batch-end total misses crossings that happen
+    and undo inside one batch (ground truth 49 alerts, batch-end 0-2).
+    """
 
     def __init__(self, warning_pct, critical_pct):
         self._thresholds = {"WARNING": warning_pct, "CRITICAL": critical_pct}
 
+    def _status(self, occupied, total_beds):
+        pct = round(occupied / total_beds * 100, 2) if total_beds else 0.0
+        if pct < self._thresholds["WARNING"]:
+            return pct, "OK"
+        if pct < self._thresholds["CRITICAL"]:
+            return pct, "WARNING"
+        return pct, "CRITICAL"
+
     def init(self, handle):
-        self._last_status = handle.getValueState("last_status", "status string")
+        self._state = handle.getValueState(
+            "occupancy", "occupied long, status string")
 
     def handleInputRows(self, key, rows, timerValues):
         department = key[0]
-        # A department never seen before counts as OK.
-        last = self._last_status.get()[0] if self._last_status.exists() else "OK"
+        rows = sorted(rows, key=lambda r: (r["event_ts"], r["event_id"]))
+        if self._state.exists():
+            occupied, last = self._state.get()
+        else:
+            occupied = int(rows[0]["starting_occupied"])
+            _, last = self._status(occupied, int(rows[0]["total_beds"]))
 
         for row in rows:
-            status = row["status"]
+            total_beds = int(row["total_beds"])
+            delta = 1 if row["event_type"] == "ADMISSION" else -1
+            occupied = max(0, min(total_beds, occupied + delta))
+            pct, status = self._status(occupied, total_beds)
             if status != last and status in self._thresholds:
                 yield Row(
-                    alert_ts=row["updated_at"],
+                    alert_ts=row["event_ts"],
                     department=department,
                     alert_type="OCCUPANCY",
                     severity=status,
-                    value=float(row["occupancy_pct"]),
+                    value=float(pct),
                     threshold=float(self._thresholds[status]),
-                    message=f"{department} occupancy {row['occupancy_pct']}% is {status}",
+                    message=f"{department} occupancy {pct}% is {status}",
                 )
             last = status
 
-        self._last_status.update((last,))
-
+        self._state.update((occupied, last))
 
 def occupancy_stream(events_df, ref_df):
     cfg = load_config()
@@ -122,37 +141,35 @@ def occupancy_stream(events_df, ref_df):
     )
 
 
-def alerts_stream(occupancy_df):
-    """Alerts for departments that move into WARNING or CRITICAL.
+def alerts_stream(events_df, ref_df):
+    """Per-event occupancy alerts. Write with outputMode("update").
 
-    occupancy_df is the streaming output of occupancy_stream. Write the result
-    with outputMode("update").
+    Takes the parsed clean events (not occupancy_stream output) plus
+    department_ref for starting_occupied, so every ADMISSION/DISCHARGE
+    is checked in event_ts order within its micro-batch.
     """
     cfg = load_config()["thresholds"]
-
-    spark = occupancy_df.sparkSession
+    spark = events_df.sparkSession
     # transformWithState needs the RocksDB state store.
     spark.conf.set(
         "spark.sql.streaming.stateStore.providerClass",
         "org.apache.spark.sql.execution.streaming.state.RocksDBStateStoreProvider",
     )
-    # Spark refuses a stateful step after an aggregation in update mode because
-    # a watermark could drop rows. This query has no watermark, so turn it off.
-    spark.conf.set(
-        "spark.sql.streaming.statefulOperator.checkCorrectness.enabled",
-        "false",
-    )
-
     processor = _OccupancyAlertProcessor(
         warning_pct=cfg["occupancy_warning_pct"],
         critical_pct=cfg["occupancy_critical_pct"],
     )
-
+    events = (
+        events_df
+        .filter(F.col("event_type").isin("ADMISSION", "DISCHARGE"))
+        .filter(F.col("event_ts").isNotNull())
+        .join(ref_df.select("department", "starting_occupied"),
+              on="department", how="inner")
+        .select("event_id", "event_type", "department", "event_ts",
+                "total_beds", "starting_occupied")
+    )
     return (
-        occupancy_df
-        # Shuffle again with a different partition count. Without this, Spark
-        # runs the totals and the alert state in one task and crashes.
-        .repartition(int(spark.conf.get("spark.sql.shuffle.partitions")) + 1, "department")
+        events
         .groupBy("department")
         .transformWithState(
             statefulProcessor=processor,

@@ -120,7 +120,7 @@ def build_queries(events_df, ref_df):
     return [
         (QUERY_OCCUPANCY, occupancy_df,
          "bed_occupancy_current", ["department"]),
-        (QUERY_ALERTS, alerts_stream(occupancy_df),
+        (QUERY_ALERTS, alerts_stream(events_df, ref_df),
          "alerts", ["alert_ts", "department", "alert_type"]),
     ]
 

@@ -34,7 +34,7 @@ from spark.job_b_waits import (
     wait_alerts_stream,
     wait_stats_stream,
 )
-from spark.sql_writer import write_upsert
+from spark.sql_writer import delete_rows, write_upsert
 
 # Contract query names. Do not rename: checkpoints use them.
 QUERY_WAIT_STATS = "job_b_wait_stats"
@@ -92,6 +92,30 @@ def make_writer(table, keys):
     return write_batch
 
 
+def make_wait_alert_writer():
+    """foreachBatch for wait alerts in update mode.
+
+    Append mode never alerts the final windows of a finite replay
+    (ground truth 305, append 291). Update mode emits every changed
+    window, including the last ones; WARNING rows are upserted and
+    OK rows delete any partial-window alert that no longer breaches,
+    so the final alerts table is exact.
+    """
+    def write_batch(batch_df, batch_id):
+        print(f"[alerts] batch {batch_id}: {batch_df.count()} rows")
+        breach = batch_df.filter("severity = 'WARNING'")
+        stale = batch_df.filter("severity = 'OK'").select(
+            "alert_ts", "department", "alert_type")
+        if not breach.isEmpty():
+            write_upsert(breach, "alerts",
+                         ["alert_ts", "department", "alert_type"])
+        if not stale.isEmpty():
+            delete_rows(stale, "alerts",
+                        ["alert_ts", "department", "alert_type"])
+
+    return write_batch
+
+
 def build_queries(waits_df, events_df):
     """The three Job B result streams and where each one goes.
     waits_df/events_df are already parsed. Returns
@@ -118,15 +142,17 @@ def start_query(df, query_name, table, keys, cfg):
     Output mode update: window statistics and hour counts are
     running totals, so each micro-batch sends changed rows only.
     write_upsert MERGEs them on the key, so no duplicates.
-    Wait alerts use append: a window is checked only after it
-    closes, so a half-filled window cannot raise a false alert.
+    Wait alerts use update + reconciliation (make_wait_alert_writer):
+    append would miss the final windows of a finite replay.
     """
-    output_mode = "append" if query_name == QUERY_WAIT_ALERTS else "update"
+    writer = (make_wait_alert_writer()
+              if query_name == QUERY_WAIT_ALERTS
+              else make_writer(table, keys))
     return (
         df.writeStream
         .queryName(query_name)
-        .outputMode(output_mode)
-        .foreachBatch(make_writer(table, keys))
+        .outputMode("update")
+        .foreachBatch(writer)
         .option("checkpointLocation",
                 checkpoint_path(cfg["checkpoint_dir"], query_name))
         .trigger(processingTime=f"{cfg['trigger_seconds']} seconds")
